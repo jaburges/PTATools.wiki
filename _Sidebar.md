@@ -14,6 +14,7 @@
 - [Calendar Embed](Calendar-Embed-Module)
 - [Calendar Sync (TEC)](Calendar-Sync-Module)
 - [Email via Graph](Email-Module)
+- [Newsletter](Newsletter-Module)
 - [PTA Roles](PTA-Roles-Module)
 - [Classes (WooCommerce)](Classes-Module)
 - [Upcoming Events](Upcoming-Events-Module)

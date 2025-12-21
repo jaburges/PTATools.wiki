@@ -16,6 +16,7 @@ Welcome to the Microsoft WP plugin documentation! This comprehensive guide will 
 - **[Calendar Embed](Calendar-Embed-Module)** - Embed Outlook calendars
 - **[Calendar Sync (TEC)](Calendar-Sync-Module)** - Sync with The Events Calendar
 - **[Email via Graph API](Email-Module)** - Send emails through Microsoft
+- **[Newsletter](Newsletter-Module)** - Visual email newsletters with analytics
 - **[PTA Roles](PTA-Roles-Module)** - Role and department management
 - **[Classes (WooCommerce)](Classes-Module)** - Class products with TEC integration
 - **[Upcoming Events](Upcoming-Events-Module)** - Display upcoming events
@@ -44,6 +45,7 @@ Microsoft WP provides deep integration between WordPress and Microsoft 365, enab
 | **Automated Backups** | Never lose data with Azure Blob Storage backups |
 | **Calendar Integration** | Display and sync Outlook calendars |
 | **Graph API Email** | Send reliable emails through Microsoft |
+| **Newsletter** | Visual email editor with delivery tracking |
 | **Role Management** | Organize volunteers with O365 group sync |
 | **Class Products** | Sell classes with automatic event creation |
 | **Media Integration** | Use OneDrive files directly in WordPress |
