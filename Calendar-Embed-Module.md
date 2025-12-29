@@ -77,7 +77,7 @@ After authentication:
 
 **Examples:**
 ```
-[azure_calendar email="calendar@wilderptsa.net" id="AAA..." view="month" height="500px"]
+[azure_calendar email="calendar@yourorg.net" id="AAA..." view="month" height="500px"]
 
 [azure_calendar email="events@company.com" id="BBB..." view="week" show_weekends="false"]
 
