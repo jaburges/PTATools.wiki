@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide covers detailed installation steps for Microsoft WP plugin.
+This guide covers detailed installation steps for Microsoft PTA plugin.
 
 ---
 
@@ -9,8 +9,8 @@ This guide covers detailed installation steps for Microsoft WP plugin.
 ### Method 1: WordPress Admin Upload (Recommended)
 
 1. **Download** the latest release:
-   - Go to [GitHub Releases](https://github.com/jamieburgess/microsoft-wp/releases)
-   - Download the `microsoft-wp-vX.X.zip` file
+   - Go to [GitHub Releases](https://github.com/jaburges/AzureSSO/releases)
+   - Download the latest `azure-plugin-vX.X.zip` file
 
 2. **Upload** the plugin:
    - Log in to WordPress admin
@@ -21,7 +21,11 @@ This guide covers detailed installation steps for Microsoft WP plugin.
 
 3. **Activate** the plugin:
    - Click **Activate Plugin**
-   - Or go to **Plugins** and click **Activate** next to "Microsoft WP"
+   - Or go to **Plugins** and click **Activate** next to "Microsoft PTA"
+
+4. **Complete Setup Wizard** (new installations):
+   - The Setup Wizard will appear automatically
+   - Follow the guided steps to configure your organization and modules
 
 ### Method 2: FTP/SFTP Upload
 
@@ -36,7 +40,7 @@ This guide covers detailed installation steps for Microsoft WP plugin.
 
 4. **Activate** in WordPress:
    - Go to **Plugins**
-   - Find "Microsoft WP"
+   - Find "Microsoft PTA"
    - Click **Activate**
 
 ### Method 3: Git Clone (Development)
@@ -46,7 +50,7 @@ This guide covers detailed installation steps for Microsoft WP plugin.
 cd /path/to/wordpress/wp-content/plugins/
 
 # Clone the repository
-git clone https://github.com/jamieburgess/microsoft-wp.git azure-plugin
+git clone https://github.com/jaburges/AzureSSO.git azure-plugin
 
 # Set permissions (Linux/Mac)
 chmod -R 755 azure-plugin

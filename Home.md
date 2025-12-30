@@ -1,6 +1,6 @@
 # Microsoft PTA - Documentation
 
-Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will help you integrate your WordPress site with Microsoft 365 services.
+Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will help you integrate your WordPress site with Microsoft 365 services. Perfect for PTAs, nonprofits, and organizations.
 
 ## 📚 Table of Contents
 
@@ -26,18 +26,16 @@ Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will
 - **[Advanced Configuration](Advanced-Configuration)** - Power user settings
 - **[Shortcode Reference](Shortcode-Reference)** - All shortcodes in one place
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-- **[Security Best Practices](Security)** - Keep your site secure
 
 ### Development
 - **[Contributing](Contributing)** - How to contribute to the project
 - **[Development Setup](Development)** - Setting up a dev environment
-- **[Code Standards](Code-Standards)** - Coding guidelines
 
 ---
 
 ## 🎯 What This Plugin Does
 
-Microsoft WP provides deep integration between WordPress and Microsoft 365, enabling:
+Microsoft PTA provides deep integration between WordPress and Microsoft 365, enabling:
 
 | Feature | Benefit |
 |---------|---------|
@@ -45,10 +43,23 @@ Microsoft WP provides deep integration between WordPress and Microsoft 365, enab
 | **Automated Backups** | Never lose data with Azure Blob Storage backups |
 | **Calendar Integration** | Display and sync Outlook calendars |
 | **Graph API Email** | Send reliable emails through Microsoft |
-| **Newsletter** | Visual email editor with delivery tracking |
+| **Newsletter** | Visual email editor with campaigns, analytics, and spam testing |
 | **Role Management** | Organize volunteers with O365 group sync |
 | **Class Products** | Sell classes with automatic event creation |
 | **Media Integration** | Use OneDrive files directly in WordPress |
+
+---
+
+## 🚀 Setup Wizard
+
+**New in v3.0!** First-time users are guided through a step-by-step setup wizard that helps you:
+
+1. **Configure your organization** - Set your domain, name, and admin email
+2. **Select modules** - Enable only what you need
+3. **Connect to Azure** - Enter and validate your Azure App credentials
+4. **Configure each module** - Set up backup storage, PTA roles, SSO options, etc.
+
+The wizard can be reset from **System Logs → Danger Zone** if you need to re-run it.
 
 ---
 
@@ -67,9 +78,21 @@ Microsoft offers generous programs for qualifying nonprofits:
 
 ---
 
+## 📊 Dashboard Widgets
+
+When modules are enabled, stats appear on your WordPress admin dashboard:
+
+- **Microsoft PTA Overview** - Quick view of enabled modules
+- **SSO Statistics** - User logins and sync status
+- **PTA Roles Overview** - Departments, roles, and assignments
+- **Newsletter Statistics** - Subscribers, campaigns, open rates
+- **Backup Status** - Last backup and monthly count
+
+---
+
 ## 🚀 Quick Links
 
-- **[GitHub Repository](https://github.com/jamieburgess/microsoft-wp)** - Source code and issues
+- **[GitHub Repository](https://github.com/jaburges/AzureSSO)** - Source code and issues
 - **[Quick Start Guide](Quick-Start)** - Get started fast
 - **[Troubleshooting](Troubleshooting)** - Fix common issues
 
@@ -77,13 +100,11 @@ Microsoft offers generous programs for qualifying nonprofits:
 
 ## 📊 Plugin Version
 
-**Current Version:** 2.0  
+**Current Version:** 3.0  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
 **License:** GPL v2 or later
 
 ---
 
-*Need help? Check our [Troubleshooting](Troubleshooting) guide or [open an issue](https://github.com/jamieburgess/microsoft-wp/issues).*
-
-
+*Need help? Check our [Troubleshooting](Troubleshooting) guide or [open an issue](https://github.com/jaburges/AzureSSO/issues).*

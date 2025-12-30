@@ -216,6 +216,58 @@ Send a real test email to verify full delivery:
 3. Click **Send Test Email**
 4. Check inbox for test message
 
+### Spam Score Testing
+
+Before sending, check your email's spam score:
+1. In the editor, go to **Step 4: Review**
+2. Click **Check Spam Score**
+3. Review the SpamAssassin analysis:
+
+| Score Range | Rating | Action |
+|-------------|--------|--------|
+| 0-2 | ✅ Excellent | Good to send |
+| 2-4 | ⚠️ Acceptable | Consider improvements |
+| 4+ | ❌ High Risk | Fix issues before sending |
+
+**Common spam triggers:**
+- Missing unsubscribe link
+- Too many images, not enough text
+- CAPS IN SUBJECT LINE
+- Spam trigger words (FREE, ACT NOW, etc.)
+- Missing From/Reply-To headers
+
+---
+
+## 📋 Campaign Management
+
+### Location
+**Azure Plugin → Newsletter → Campaigns**
+
+### Campaign List
+
+View all newsletters with:
+- **Name/Subject** - Campaign identifier
+- **Status** - Draft, Scheduled, Sending, Sent
+- **Schedule** - Send date/time
+- **Recipients** - Number of subscribers targeted
+- **Opens** - Unique open count
+- **Clicks** - Unique click count
+
+### Actions
+
+| Action | Description |
+|--------|-------------|
+| **Quick View** | Preview email and recipient stats |
+| **Edit** | Continue editing draft |
+| **Delete** | Remove campaign |
+
+### Save Draft
+
+Save work-in-progress newsletters:
+1. Click **Save Draft** at any step
+2. Resume editing from **Campaigns** list
+3. Drafts preserve all content, settings, and recipients
+
 ---
 
 ## 📝 Templates

@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-Solutions to common issues with Microsoft WP plugin.
+Solutions to common issues with Microsoft PTA plugin.
 
 ---
 
@@ -31,6 +31,37 @@ Go to **Azure Plugin → System Logs** to view:
    - Object cache
    - Page cache
    - Transient cache
+
+---
+
+## 🧙 Setup Wizard Issues
+
+### Setup Wizard Not Appearing
+
+**Symptoms:** No wizard on first install
+
+**Solutions:**
+1. Go to **Azure Plugin → System Logs → Danger Zone**
+2. Click **Reset Setup Wizard**
+3. Click the "Start Setup Wizard" link that appears
+
+### Re-run Setup Wizard
+
+To test or re-configure initial settings:
+1. Go to **Azure Plugin → System Logs**
+2. Scroll to **Danger Zone** section
+3. Click **Reset Setup Wizard**
+4. Navigate to the wizard from the main menu
+
+### Dashboard Widgets Not Showing
+
+**Symptoms:** Module stats not on WordPress dashboard
+
+**Solutions:**
+1. Verify modules are enabled in Azure Plugin settings
+2. Check user has `manage_options` capability (admin)
+3. Clear WordPress cache
+4. Check Screen Options on dashboard (top right)
 
 ---
 

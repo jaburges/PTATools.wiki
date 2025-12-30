@@ -1,11 +1,17 @@
 # Quick Start Guide
 
-Get Microsoft WP up and running in 15 minutes! This guide covers the essentials to get your first module working.
+Get Microsoft PTA up and running in 15 minutes! This guide covers the essentials to get your first module working.
 
 ---
 
 ## ⏱️ What We'll Do
 
+**Option A: Setup Wizard (Recommended)**
+1. Install the plugin (2 min)
+2. Follow the guided Setup Wizard (10 min)
+3. You're done!
+
+**Option B: Manual Setup**
 1. Install the plugin (2 min)
 2. Create Azure App Registration (5 min)
 3. Configure plugin credentials (2 min)
@@ -20,7 +26,7 @@ Get Microsoft WP up and running in 15 minutes! This guide covers the essentials 
 
 ### Option A: Upload ZIP (Recommended)
 
-1. Download the latest release from [GitHub](https://github.com/jamieburgess/microsoft-wp/releases)
+1. Download the latest release from [GitHub](https://github.com/jaburges/AzureSSO/releases)
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**
 3. Choose the ZIP file and click **Install Now**
 4. Click **Activate**
@@ -30,25 +36,73 @@ Get Microsoft WP up and running in 15 minutes! This guide covers the essentials 
 1. Extract the ZIP file
 2. Upload the `azure-plugin` folder to `/wp-content/plugins/`
 3. Go to **Plugins** in WordPress admin
-4. Find "Microsoft WP" and click **Activate**
+4. Find "Microsoft PTA" and click **Activate**
 
 ✅ **Success:** You should see "Azure Plugin" in your admin menu.
 
 ---
 
-## Step 2: Create Azure App Registration
+## Step 2: Setup Wizard (Recommended)
 
-### 2.1 Open Azure Portal
+After activation, the Setup Wizard will appear automatically for new installations.
+
+### 2.1 Welcome & Organization Info
+
+1. **Welcome page** - Overview of what the wizard will help you configure
+2. **Organization Info** - Enter your:
+   - **Domain** (e.g., `yourptsa.net`)
+   - **Organization Name** (e.g., `LWSD PTA`)
+   - **Team Name** (e.g., `LWSD PTA Team`)
+   - **Admin Email** (e.g., `admin@yourptsa.net`)
+
+### 2.2 Module Selection
+
+Choose which modules to enable:
+- ☑️ SSO Authentication
+- ☑️ Cloud Backup
+- ☑️ Calendar Integration
+- ☑️ Newsletter
+- ☑️ PTA Roles
+- ☑️ OneDrive Media
+
+> 💡 You can always enable/disable modules later from the main dashboard.
+
+### 2.3 Azure App Registration
+
+1. Watch the placeholder video (or follow the [detailed guide](Azure-App-Registration))
+2. Enter your credentials:
+   - **Client ID**
+   - **Client Secret**
+   - **Tenant ID**
+3. Click **Validate Connection** to test
+
+### 2.4 Module-Specific Setup
+
+The wizard guides you through each enabled module:
+
+- **Backup**: Enter Azure Storage credentials
+- **PTA Roles**: Import default tables, pull from Azure AD
+- **SSO**: Configure login button and default role
+- **OneDrive**: Authorize access and select folder
+
+### 2.5 Summary
+
+Review your settings and click **Complete Setup**.
+
+✅ **Success:** Your plugin is configured and ready to use!
+
+---
+
+## Alternative: Manual Setup
+
+If you prefer to skip the wizard, here's the manual process:
+
+### Create Azure App Registration
 
 1. Go to [portal.azure.com](https://portal.azure.com)
 2. Sign in with your Microsoft 365 admin account
-3. In the search bar, type "App registrations"
-4. Click **App registrations**
-
-### 2.2 Create New App
-
-1. Click **+ New registration**
-2. Fill in the form:
+3. Search for "App registrations"
+4. Click **+ New registration**
 
 | Field | Value |
 |-------|-------|
@@ -59,131 +113,44 @@ Get Microsoft WP up and running in 15 minutes! This guide covers the essentials 
 
 > ⚠️ Replace `yoursite.com` with your actual domain!
 
-3. Click **Register**
+5. Click **Register**
 
-### 2.3 Note Your Credentials
+### Note Your Credentials
 
-On the Overview page, copy these values:
+On the Overview page, copy:
 - **Application (client) ID** → This is your Client ID
 - **Directory (tenant) ID** → This is your Tenant ID
 
-### 2.4 Create Client Secret
+### Create Client Secret
 
-1. In the left menu, click **Certificates & secrets**
+1. Click **Certificates & secrets**
 2. Click **+ New client secret**
-3. Description: `WordPress Plugin`
-4. Expires: `24 months`
-5. Click **Add**
-6. **IMMEDIATELY copy the Value** (you won't see it again!)
+3. Description: `WordPress Plugin`, Expires: `24 months`
+4. Click **Add**
+5. **IMMEDIATELY copy the Value** (shown only once!)
 
-> 🔐 **Save these three values:**
-> - Client ID: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
-> - Tenant ID: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
-> - Client Secret: `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+### Add API Permissions
 
-### 2.5 Add API Permissions
+1. Click **API permissions**
+2. Click **+ Add a permission** → **Microsoft Graph**
+3. Add permissions based on modules you'll use:
 
-1. Click **API permissions** in the left menu
-2. Click **+ Add a permission**
-3. Select **Microsoft Graph**
-4. Add these permissions:
+| Module | Permission | Type |
+|--------|------------|------|
+| SSO | `User.Read` | Delegated |
+| Calendar | `Calendars.Read` | Delegated |
+| Email | `Mail.Send` | Delegated |
+| PTA Roles | `Group.Read.All` | Application |
+| Newsletter | `Mail.Send` | Application |
 
-**For SSO (Delegated):**
-- `User.Read`
+4. Click **Grant admin consent**
 
-**For Calendar Embed (Delegated):**
-- `Calendars.Read`
+### Configure Plugin
 
-**For Email (Delegated):**
-- `Mail.Send`
-
-5. Click **Grant admin consent for [Your Organization]**
-6. Confirm by clicking **Yes**
-
-✅ **Success:** All permissions should show green checkmarks.
-
----
-
-## Step 3: Configure Plugin
-
-### 3.1 Open Plugin Settings
-
-1. In WordPress admin, go to **Azure Plugin**
-2. You'll see the main dashboard
-
-### 3.2 Enter Credentials
-
-Scroll to the **Common Credentials** section:
-
-| Field | Value |
-|-------|-------|
-| **Client ID** | Your Application (client) ID |
-| **Client Secret** | Your secret value |
-| **Tenant ID** | Your Directory (tenant) ID |
-
-3. Click **Save Settings**
-
-### 3.3 Test Connection
-
-Click **Test Connection** button. You should see:
-- ✅ "Connection successful!"
-
-If you see an error:
-- Double-check your credentials
-- Verify the App Registration is complete
-- Check that permissions are granted
-
----
-
-## Step 4: Enable Your First Module
-
-Let's enable SSO as our first module - it's the simplest to test.
-
-### 4.1 Enable SSO Module
-
-1. On the main Azure Plugin page, find the **SSO** module card
-2. Click the **Enable** toggle
-3. Click **Save Settings**
-
-### 4.2 Configure SSO
-
-1. Click on the SSO module card (or go to **Azure Plugin → SSO**)
-2. Configure these settings:
-
-| Setting | Recommended Value |
-|---------|-------------------|
-| **Use Common Credentials** | ✅ Enabled |
-| **Show on Login Page** | ✅ Enabled |
-| **Button Text** | "Sign in with Microsoft" |
-| **Auto Create Users** | ✅ Enabled |
-| **Default Role** | Subscriber |
-
-3. Click **Save Settings**
-
----
-
-## Step 5: Test SSO
-
-### 5.1 Test the Login Button
-
-1. Open a new browser window (incognito/private mode works best)
-2. Go to `https://yoursite.com/wp-login.php`
-3. You should see "Sign in with Microsoft" button below the regular login form
-
-### 5.2 Complete Login
-
-1. Click "Sign in with Microsoft"
-2. Sign in with your Microsoft 365 account
-3. Accept any permission prompts
-4. You should be redirected back to WordPress, logged in!
-
-### 5.3 Verify User
-
-1. Go to **Users** in WordPress admin
-2. Find the user that just logged in
-3. Check that their name and email came from Azure AD
-
-✅ **Success!** SSO is working!
+1. Go to **Azure Plugin** in WordPress admin
+2. Enter your Client ID, Client Secret, and Tenant ID
+3. Click **Test Connection** to verify
+4. Enable desired modules
 
 ---
 
@@ -195,17 +162,19 @@ Now that you have the basics working, explore more modules:
 
 | Module | What It Does | Guide |
 |--------|--------------|-------|
+| **Newsletter** | Visual email editor with analytics | [Newsletter Guide](Newsletter-Module) |
 | **Calendar Embed** | Display Outlook calendars | [Calendar Embed Guide](Calendar-Embed-Module) |
 | **Backup** | Automatic backups to Azure | [Backup Guide](Backup-Module) |
-| **Email** | Send emails via Microsoft | [Email Guide](Email-Module) |
+| **PTA Roles** | Manage volunteers | [PTA Roles Guide](PTA-Roles-Module) |
 
 ### Module Comparison
 
 | Need | Recommended Module |
 |------|-------------------|
+| Send email newsletters | Newsletter |
 | Show Outlook calendar on site | Calendar Embed |
 | Sync events to The Events Calendar | Calendar Sync |
-| Send reliable emails | Email |
+| Send reliable transactional emails | Email |
 | Back up to cloud | Backup |
 | Manage volunteer roles | PTA Roles |
 | Sell classes with events | Classes |
@@ -229,13 +198,17 @@ Now that you have the basics working, explore more modules:
 - Check that the client secret hasn't expired
 - Ensure no extra spaces in the credential fields
 
+### Re-run Setup Wizard
+- Go to **Azure Plugin → System Logs**
+- Scroll to **Danger Zone**
+- Click **Reset Setup Wizard**
+- Navigate to Setup Wizard from the main menu
+
 ### Need More Help?
 - Check [Troubleshooting](Troubleshooting) for more solutions
 - Review the [Installation](Installation) guide for detailed steps
-- [Open an issue](https://github.com/jamieburgess/microsoft-wp/issues) on GitHub
+- [Open an issue](https://github.com/jaburges/AzureSSO/issues) on GitHub
 
 ---
 
 *Congratulations on getting started! 🎉 Explore the [module guides](Home) to unlock more features.*
-
-
