@@ -1,6 +1,6 @@
-# Microsoft WP - Documentation
+# Microsoft PTA - Documentation
 
-Welcome to the Microsoft WP plugin documentation! This comprehensive guide will help you integrate your WordPress site with Microsoft 365 services.
+Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will help you integrate your WordPress site with Microsoft 365 services.
 
 ## 📚 Table of Contents
 
