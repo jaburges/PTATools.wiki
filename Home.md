@@ -1,6 +1,6 @@
-# Microsoft PTA - Documentation
+# PTA Tools - Documentation
 
-Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will help you integrate your WordPress site with Microsoft 365 services. Perfect for PTAs, nonprofits, and organizations.
+Welcome to the PTA Tools plugin documentation! This guide covers integration with Microsoft 365 and WooCommerce. Perfect for PTAs, nonprofits, and organizations. (Also known as **Microsoft WP**.)
 
 ## 📚 Table of Contents
 
@@ -19,6 +19,8 @@ Welcome to the Microsoft PTA plugin documentation! This comprehensive guide will
 - **[Newsletter](Newsletter-Module)** - Visual email newsletters with analytics
 - **[PTA Roles](PTA-Roles-Module)** - Role and department management
 - **[Classes (WooCommerce)](Classes-Module)** - Class products with TEC integration
+- **[Event Tickets](Event-Tickets-Module)** - Seating, QR tickets, Apple Wallet, check-in
+- **[Auction](Auction-Module)** - Auction products with bidding and Buy It Now
 - **[Upcoming Events](Upcoming-Events-Module)** - Display upcoming events
 - **[OneDrive Media](OneDrive-Module)** - OneDrive media integration
 
@@ -46,6 +48,8 @@ Microsoft PTA provides deep integration between WordPress and Microsoft 365, ena
 | **Newsletter** | Visual email editor with campaigns, analytics, and spam testing |
 | **Role Management** | Organize volunteers with O365 group sync |
 | **Class Products** | Sell classes with automatic event creation |
+| **Event Tickets** | Seating designer, QR tickets, Apple Wallet, check-in |
+| **Auction** | Bidding, max bid, Buy It Now, winner checkout via WooCommerce |
 | **Media Integration** | Use OneDrive files directly in WordPress |
 
 ---
@@ -82,10 +86,12 @@ Microsoft offers generous programs for qualifying nonprofits:
 
 When modules are enabled, stats appear on your WordPress admin dashboard:
 
-- **Microsoft PTA Overview** - Quick view of enabled modules
+- **PTA Tools Overview** - Quick view of enabled modules
 - **SSO Statistics** - User logins and sync status
 - **PTA Roles Overview** - Departments, roles, and assignments
 - **Newsletter Statistics** - Subscribers, campaigns, open rates
+- **Event Tickets** - Ticket and check-in stats
+- **Auction** - Active auctions and recent bids
 - **Backup Status** - Last backup and monthly count
 
 ---
@@ -100,11 +106,12 @@ When modules are enabled, stats appear on your WordPress admin dashboard:
 
 ## 📊 Plugin Version
 
-**Current Version:** 3.0  
+**Current Version:** 3.35  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
+**Requires WooCommerce:** For Classes, Event Tickets, and Auction  
 **License:** GPL v2 or later
 
 ---
 
-*Need help? Check our [Troubleshooting](Troubleshooting) guide or [open an issue](https://github.com/jaburges/AzureSSO/issues).*
+*Need help? Check our [Troubleshooting](Troubleshooting) guide or [open an issue](https://github.com/jaburges/PTATools/issues).*

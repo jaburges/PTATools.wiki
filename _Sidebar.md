@@ -17,6 +17,8 @@
 - [Newsletter](Newsletter-Module)
 - [PTA Roles](PTA-Roles-Module)
 - [Classes (WooCommerce)](Classes-Module)
+- [Event Tickets](Event-Tickets-Module)
+- [Auction](Auction-Module)
 - [Upcoming Events](Upcoming-Events-Module)
 - [OneDrive Media](OneDrive-Module)
 

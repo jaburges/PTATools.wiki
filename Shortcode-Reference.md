@@ -1,10 +1,10 @@
 # Shortcode Reference
 
-Complete reference for all shortcodes provided by Microsoft WP.
+Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 
 ---
 
-## 📋 Quick Reference
+## Quick Reference
 
 | Shortcode | Module | Description |
 |-----------|--------|-------------|
@@ -22,6 +22,8 @@ Complete reference for all shortcodes provided by Microsoft WP.
 | `[pta-org-chart]` | PTA | Organization chart |
 | `[pta-open-positions]` | PTA | Open positions |
 | `[pta-department-vp]` | PTA | Department VP |
+
+**Product-based (no shortcodes):** Classes, Newsletter, Event Tickets, and Auction use WooCommerce product pages and cart/checkout.
 
 ---
 
