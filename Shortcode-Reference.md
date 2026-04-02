@@ -23,7 +23,9 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[pta-open-positions]` | PTA | Open positions |
 | `[pta-department-vp]` | PTA | Department VP |
 
-**Product-based (no shortcodes):** Classes, Newsletter, Event Tickets, and Auction use WooCommerce product pages and cart/checkout.
+| `[pta-donate]` | Donations | Standalone donation form |
+
+**Product-based (no shortcodes):** Classes, Newsletter, Event Tickets, Auction, and Product Fields use WooCommerce product pages and cart/checkout.
 
 ---
 
@@ -326,12 +328,42 @@ All shortcodes output with namespaced classes:
 
 ---
 
-## ➡️ Related
+## Donations Module
+
+### `[pta-donate]` - Standalone Donation Form
+
+Displays a donation form with quick-pick amounts, optional custom input, campaign progress bar, and add-to-cart functionality.
+
+```
+[pta-donate]
+[pta-donate campaign_id="1" amounts="5,10,25,50" button_text="Support Us"]
+[pta-donate show_custom="no" amounts="5,10,20"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `campaign_id` | Default campaign | Specific campaign ID to donate to |
+| `amounts` | `5,10,25,50` | Comma-separated quick-pick dollar amounts |
+| `show_custom` | `yes` | Show custom amount input (`yes`/`no`) |
+| `button_text` | `Donate Now` | Submit button text |
+
+**How it works:**
+- Donor selects a quick amount or enters a custom value
+- Clicking the button adds the donation as a WooCommerce cart fee
+- User is directed to checkout to complete the donation
+- Campaign progress is updated after order completion
+
+**Note:** The checkout donation widget (round-up and quick buttons) is configured in the admin settings and doesn't use a shortcode.
+
+---
+
+## Related
 
 - **[SSO Module](SSO-Module)** - SSO shortcode details
 - **[Calendar Embed Module](Calendar-Embed-Module)** - Calendar shortcodes
 - **[Upcoming Events Module](Upcoming-Events-Module)** - Upcoming shortcode
 - **[Classes Module](Classes-Module)** - Class shortcodes
 - **[PTA Roles Module](PTA-Roles-Module)** - PTA shortcodes
+- **[Donations Module](Donations-Module)** - Donations shortcode and checkout widget
 
 

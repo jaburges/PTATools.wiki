@@ -19,6 +19,8 @@
 - [Classes (WooCommerce)](Classes-Module)
 - [Event Tickets](Event-Tickets-Module)
 - [Auction](Auction-Module)
+- [Product Fields](Product-Fields-Module)
+- [Donations](Donations-Module)
 - [Upcoming Events](Upcoming-Events-Module)
 - [OneDrive Media](OneDrive-Module)
 
