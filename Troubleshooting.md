@@ -313,6 +313,26 @@ To test or re-configure initial settings:
 
 ---
 
+## 🎨 UI / Display Issues
+
+### "Icons misaligned in admin tabs or buttons"
+
+**Symptoms:** Dashicons appear above or below text in tab bars or action buttons
+
+**Solutions:**
+1. Update to v3.46+ which fixes icon alignment in flex containers
+2. Clear browser cache to reload CSS
+
+### "Donation shortcode buttons have invisible text"
+
+**Symptoms:** Amount buttons appear as colored blocks with no visible label
+
+**Solutions:**
+1. Update to v3.46+ which sets explicit text color on donation buttons
+2. This is caused by themes that override default button colors — the fix ensures buttons always have visible dark text
+
+---
+
 ## 🔧 Performance Issues
 
 ### "Slow page loads"

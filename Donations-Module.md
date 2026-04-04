@@ -111,9 +111,11 @@ Place on any page to show a standalone donation form.
 
 - Campaign name and description
 - Progress bar (if campaign has a goal)
-- Amount selection buttons
+- Amount selection buttons (compact single row, equal width)
 - Optional custom amount input
 - Submit button that adds donation to WooCommerce cart
+
+> **Note:** Amount buttons use explicit colors so they display correctly on all themes, including those that override default button styles.
 
 ---
 
