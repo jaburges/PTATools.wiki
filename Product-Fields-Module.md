@@ -13,6 +13,10 @@ Product Fields lets you create custom checkout fields (like "Child's Name", "All
 - Store values as order line item meta for order management
 - Are organized into groups that can be applied to multiple categories
 
+### Children Profiles
+
+Parents can manage multiple child profiles on their **My Account** page. During checkout, saved profile data auto-populates the product fields. This avoids re-entering the same information for each order.
+
 ---
 
 ## Prerequisites
@@ -72,6 +76,8 @@ Product Fields lets you create custom checkout fields (like "Child's Name", "All
 | `wp_azure_product_field_groups` | Field group definitions |
 | `wp_azure_product_fields` | Individual field definitions (label, type, options) |
 | `wp_azure_product_field_categories` | Group-to-category mappings |
+| `wp_azure_user_children` | Children profile records (name, linked to user) |
+| `wp_azure_user_children_meta` | Children profile field values |
 
 Tables are created automatically via `dbDelta()` on plugin activation or upgrade.
 

@@ -24,6 +24,7 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[pta-department-vp]` | PTA | Department VP |
 
 | `[pta-donate]` | Donations | Standalone donation form |
+| `[volunteer_signup id="X"]` | Volunteer Sign Up | Event volunteer sign-up sheet |
 
 **Product-based (no shortcodes):** Classes, Newsletter, Event Tickets, Auction, and Product Fields use WooCommerce product pages and cart/checkout.
 
@@ -357,6 +358,29 @@ Displays a donation form with quick-pick amounts, optional custom input, campaig
 
 ---
 
+## 🙋 Volunteer Sign Up Module
+
+### `[volunteer_signup]` - Event Sign-Up Sheet
+
+Displays a volunteer sign-up sheet on the frontend.
+
+```
+[volunteer_signup id="1"]
+```
+
+| Parameter | Default | Required | Description |
+|-----------|---------|----------|-------------|
+| `id` | - | Yes | Sign-up sheet ID (from admin table) |
+
+**Frontend display:**
+- Sheet title, description, event date and location
+- Activity cards with available/filled spots
+- Logged-in users check activities and click Save to sign up
+- Withdraw button for activities already signed up for
+- Login/register prompt for guests
+
+---
+
 ## Related
 
 - **[SSO Module](SSO-Module)** - SSO shortcode details
@@ -365,5 +389,6 @@ Displays a donation form with quick-pick amounts, optional custom input, campaig
 - **[Classes Module](Classes-Module)** - Class shortcodes
 - **[PTA Roles Module](PTA-Roles-Module)** - PTA shortcodes
 - **[Donations Module](Donations-Module)** - Donations shortcode and checkout widget
+- **[Volunteer Sign Up Module](Volunteer-Signup-Module)** - Volunteer sign-up shortcode
 
 

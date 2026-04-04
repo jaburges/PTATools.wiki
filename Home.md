@@ -23,6 +23,7 @@ Welcome to the PTA Tools plugin documentation! This guide covers integration wit
 - **[Auction](Auction-Module)** - Auction products with bidding and Buy It Now
 - **[Product Fields](Product-Fields-Module)** - Custom WooCommerce checkout fields
 - **[Donations](Donations-Module)** - Round-up at checkout, campaigns, donation shortcode
+- **[Volunteer Sign Up](Volunteer-Signup-Module)** - SignUpGenius-style event volunteer sheets
 - **[Upcoming Events](Upcoming-Events-Module)** - Display upcoming events
 - **[OneDrive Media](OneDrive-Module)** - OneDrive media integration
 
@@ -52,8 +53,9 @@ Microsoft PTA provides deep integration between WordPress and Microsoft 365, ena
 | **Class Products** | Sell classes with automatic event creation |
 | **Event Tickets** | Seating designer, QR tickets, Apple Wallet, check-in |
 | **Auction** | Bidding, max bid, Buy It Now, winner checkout via WooCommerce |
-| **Product Fields** | Custom checkout fields saved to user accounts, applied by category |
+| **Product Fields** | Custom checkout fields with children profiles, applied by category |
 | **Donations** | Round-up at checkout, campaign goals, donation shortcode |
+| **Volunteer Sign Up** | SignUpGenius-style sheets with TEC integration and reminders |
 | **Media Integration** | Use OneDrive files directly in WordPress |
 
 ---
@@ -110,10 +112,11 @@ When modules are enabled, stats appear on your WordPress admin dashboard:
 
 ## 📊 Plugin Version
 
-**Current Version:** 3.43  
+**Current Version:** 3.45  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
 **Requires WooCommerce:** For Classes, Event Tickets, Auction, Product Fields, and Donations  
+**Optional:** The Events Calendar (for Calendar Sync & Volunteer Sign Up TEC linking)  
 **License:** GPL v2 or later
 
 ---

@@ -266,6 +266,53 @@ To test or re-configure initial settings:
 
 ---
 
+## 🔨 Auction Issues
+
+### "Bid UI Not Showing on Product Page"
+
+**Symptoms:** Auction product only shows the image and title, no bid form
+
+**Solutions:**
+1. Ensure **Auction** module is enabled in Main Settings
+2. Set a **Starting Bid** in the product's Auction tab
+3. Check the product type is set to "Auction" in WooCommerce
+4. Flush permalinks (Settings > Permalinks > Save)
+
+---
+
+## 🙋 Volunteer Sign Up Issues
+
+### "Sign-Up Sheet Not Displaying"
+
+**Symptoms:** Shortcode shows nothing on the page
+
+**Solutions:**
+1. Enable **Volunteer Sign Up** under Calendar on Main Settings
+2. Verify the sheet ID in the shortcode: `[volunteer_signup id="1"]`
+3. Ensure the sheet status is "Open"
+
+### "TEC Events Not in Dropdown"
+
+**Symptoms:** No events shown when creating a sheet
+
+**Solutions:**
+1. Ensure **The Events Calendar** plugin is active
+2. Events must be published and have a future start date
+
+---
+
+## 💝 Donations Issues
+
+### "Campaign Save Failed (400)"
+
+**Symptoms:** Creating or editing a campaign shows "Save failed: 400"
+
+**Solutions:**
+1. Enable the **Donations** module under Selling on Main Settings
+2. Reload the page after enabling — the AJAX handlers register on page load
+
+---
+
 ## 🔧 Performance Issues
 
 ### "Slow page loads"

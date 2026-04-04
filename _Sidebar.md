@@ -21,6 +21,7 @@
 - [Auction](Auction-Module)
 - [Product Fields](Product-Fields-Module)
 - [Donations](Donations-Module)
+- [Volunteer Sign Up](Volunteer-Signup-Module)
 - [Upcoming Events](Upcoming-Events-Module)
 - [OneDrive Media](OneDrive-Module)
 
