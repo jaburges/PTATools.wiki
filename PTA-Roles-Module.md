@@ -190,6 +190,52 @@ Shows the VP for a department.
 
 ---
 
+## 🛡️ Role Editor (v3.48+)
+
+**Location:** `PTA Roles → Role Editor` (or via the "Role Editor" quick-action button)
+
+Visually edit any WordPress role's capabilities, including custom roles created by the SSO module (e.g. `azuread` / "Azure AD User"). Perfect for fine-tuning what synced users are allowed to do in WordPress without writing any code.
+
+### Features
+
+- **Dropdown** lists every WP role. Azure-AD-synced roles (those with the `azure_ad_user` capability) are clearly labelled and flagged with a cloud chip.
+- **Grouped capabilities** — caps are organized into collapsible sections:
+  - Core & Administration
+  - Users & Profiles
+  - Posts / Pages / Media / Comments
+  - Taxonomies & Links
+  - Themes & Appearance, Plugins, Tools
+  - WooCommerce (auto-detected)
+  - The Events Calendar (auto-detected)
+  - PTA Tools / Azure (auto-detected)
+  - Other / Custom
+- **Friendly labels** — core WP caps show plain-English descriptions alongside their slug.
+- **Dangerous-cap badges** — sensitive capabilities like `activate_plugins`, `edit_files`, `unfiltered_html`, and `update_core` are visually flagged.
+- **Toolbar actions**:
+  - **Select all visible** / **Clear all** — bulk-toggle with an active filter
+  - **Copy from...** — pull the full capability map from another role (Subscriber, Editor, etc.) and stage it for save
+  - **Reset** — discard unsaved changes
+  - **Filter** — live search across slug and friendly label
+  - Sticky **Save Changes** button follows you down the page
+- **Group "All"** toggle — turn every cap in a group on/off with one click.
+
+### Safety
+
+- The **Administrator** role is locked from edits to prevent accidental lockout (both in the UI and server-side).
+- `azure_ad_user` marker is preserved automatically so roles stay identifiable as SSO-synced.
+- A confirmation prompt appears before saving.
+- All changes are written to the activity log.
+
+### Typical workflow
+
+1. SSO module creates an "Azure AD User" role when a user first signs in with Microsoft.
+2. Open **PTA Roles → Role Editor** and select that role from the dropdown.
+3. Start from the existing caps, or click **Copy from...** → choose `Editor` (or whatever baseline you want).
+4. Toggle specific admin capabilities off (e.g. disable `edit_others_posts`, `delete_posts`) or on (e.g. enable `edit_shop_orders` for WooCommerce helpers).
+5. Click **Save Changes**. The change takes effect immediately for every user in that role.
+
+---
+
 ## 📊 Audit Log
 
 All changes are logged:
@@ -197,6 +243,7 @@ All changes are logged:
 - User removals
 - Role/department changes
 - O365 sync operations
+- **Role capability edits (v3.48+)**
 
 View at: **PTA Roles → Audit Log**
 

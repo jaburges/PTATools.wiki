@@ -26,15 +26,22 @@ Synchronize Outlook calendars with The Events Calendar plugin. Create and manage
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → Calendar Sync**
+**PTA Tools → Calendar → Calendar Sync tab**
+
+> The Calendar Sync module can be enabled/disabled from **three** places — all of them are now live-wired (v3.48+):
+> - The sub-toggle under "Calendar" on the main PTA Tools settings page
+> - The large enable toggle at the top of the Calendar Sync tab
+> - The sub-toggle on the main settings page will always stay in sync with the tab toggle (they write to the same `enable_tec_integration` option).
 
 ### Authentication
 
-1. Enter your **Microsoft 365 email**
-2. Enter **Shared Mailbox email** (if using)
-3. Click **Authenticate**
-4. Complete Microsoft sign-in
-5. Grant calendar permissions
+1. Enter your **Microsoft 365 email** (the account you'll sign in with)
+2. Enter **Shared Mailbox email** (the mailbox you have delegated access to)
+3. Click **Save Settings**
+4. The **Authenticate Calendar** button appears once both emails are saved
+5. Click **Authenticate Calendar**, complete Microsoft sign-in, and grant calendar permissions
+
+> **Fixed in v3.48:** Previously, the Authenticate button could be invisible because of an undefined template variable, even with both emails saved. The Authenticate/Save flow also had a nonce/field-name mismatch that could cause silent "Invalid nonce" or "Email is required" failures.
 
 ### Calendar Mapping
 

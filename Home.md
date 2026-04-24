@@ -112,7 +112,7 @@ When modules are enabled, stats appear on your WordPress admin dashboard:
 
 ## 📊 Plugin Version
 
-**Current Version:** 3.47  
+**Current Version:** 3.50  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
 **Requires WooCommerce:** For Classes, Event Tickets, Auction, Product Fields, and Donations  
