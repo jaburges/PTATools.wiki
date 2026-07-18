@@ -110,8 +110,10 @@ Some modules require additional plugins:
 
 | Plugin | Required For |
 |--------|--------------|
-| [The Events Calendar](https://theeventscalendar.com/) | Calendar Sync, Classes, Upcoming Events |
-| [WooCommerce](https://woocommerce.com/) | Classes module |
+| [WooCommerce](https://woocommerce.com/) | Classes, Auction, Product Fields, Donations; Event Tickets (WIP) |
+| [Forminator](https://wpmudev.com/project/forminator/) | PTA Roles signup modal (optional) |
+
+**The Events Calendar is not required.** PTA Tools uses native `pta_event` posts. Sites leaving TEC should run the [TEC Migrator](TEC-Migrator).
 
 ### HTTPS Requirement
 
@@ -187,7 +189,7 @@ Before proceeding to installation, confirm:
 - [ ] My site uses HTTPS
 - [ ] I have WordPress admin access
 - [ ] PHP version is 7.4 or higher
-- [ ] I've installed any required plugins (TEC, WooCommerce)
+- [ ] I've installed WooCommerce if using selling modules
 
 ### Information Ready
 - [ ] I know which modules I want to use

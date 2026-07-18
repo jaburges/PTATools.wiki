@@ -179,27 +179,21 @@ Each module can be enabled independently:
 
 ---
 
-## 🔌 Optional Dependencies
+## Optional Dependencies
 
 Some modules require additional plugins:
 
-### The Events Calendar
-
-Required for: **Calendar Sync**, **Classes**, **Upcoming Events**
-
-```
-Install from: Plugins → Add New → Search "The Events Calendar"
-Or download from: https://theeventscalendar.com/
-```
-
 ### WooCommerce
 
-Required for: **Classes** module
+Required for: **Classes**, **Auction**, **Product Fields**, **Donations**, and **Event Tickets** (WIP)
 
 ```
 Install from: Plugins → Add New → Search "WooCommerce"
-Or download from: https://woocommerce.com/
 ```
+
+### The Events Calendar
+
+**Not required.** Calendar Sync, Classes, Upcoming Events, Volunteer Sign Up, and Tickets use native `pta_event` posts (v3.97+). If an older site still has TEC data, use the [TEC Migrator](TEC-Migrator) and then deactivate TEC.
 
 ---
 

@@ -206,7 +206,7 @@ Visually edit any WordPress role's capabilities, including custom roles created 
   - Taxonomies & Links
   - Themes & Appearance, Plugins, Tools
   - WooCommerce (auto-detected)
-  - The Events Calendar (auto-detected)
+  - The Events Calendar (auto-detected if still installed; not required by PTA Tools)
   - PTA Tools / Azure (auto-detected)
   - Other / Custom
 - **Friendly labels** — core WP caps show plain-English descriptions alongside their slug.

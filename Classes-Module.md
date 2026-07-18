@@ -1,293 +1,121 @@
 # Classes Module (WooCommerce)
 
-Create class-based products in WooCommerce that automatically generate The Events Calendar events. Supports fixed and variable pricing with a commit-to-buy flow.
+Create class-based products in WooCommerce that automatically generate native **`pta_event`** calendar sessions. Supports fixed and variable pricing with a commit-to-buy flow.
+
+> **TEC retired.** Classes no longer require The Events Calendar. Sessions are `pta_event` posts; venues are `pta_venue` (legacy `tribe_venue` rows are accepted until migrated — see [TEC Migrator](TEC-Migrator)).
 
 ---
 
-## 📋 Overview
+## Overview
 
 | Feature | Description |
 |---------|-------------|
-| Custom Product Type | "Class" product type in WooCommerce |
-| TEC Integration | Auto-generates calendar events |
+| Custom Product Type | “Class” product type in WooCommerce |
+| Calendar sessions | Auto-generates `pta_event` posts per occurrence |
 | Variable Pricing | Price based on enrollment count |
 | Commit-to-Buy | $0 checkout with later payment |
 | Provider Management | Track class providers/instructors |
 
 ---
 
-## 📦 Requirements
+## Requirements
 
 - **WooCommerce** plugin installed and activated
-- **The Events Calendar** plugin installed and activated
-- No Azure credentials required!
+- Classes module enabled in PTA Tools
+- **No The Events Calendar**
+- No Azure credentials required for the product type itself
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### Location
-**Azure Plugin → Classes**
+**PTA Tools → Selling → Classes** (or Classes admin entry as shown in your build)
 
 ### Enable the Module
 
-1. Go to **Azure Plugin** dashboard
-2. Find the **Classes** module card
-3. Toggle to enable
-4. Click **Save Settings**
+1. Go to **PTA Tools** dashboard
+2. Enable **Classes** under Selling
+3. Save settings
 
 ---
 
-## 🛍️ Creating a Class Product
+## Creating a Class Product
 
 ### Step 1: New Product
 
-1. Go to **Products → Add New**
-2. In the **Product data** dropdown, select **Class**
-3. New tabs appear: Class Schedule, Class Details, Class Pricing
+1. **Products → Add New**
+2. Product data type: **Class**
+3. Use Class Schedule / Details / Pricing tabs
 
-### Step 2: Class Schedule Tab
-
-| Field | Description | Required |
-|-------|-------------|----------|
-| **Start Date** | First class date | ✅ |
-| **Season** | Fall/Winter/Spring/Summer (auto-calculated) | ✅ |
-| **Recurrence** | Daily, Weekly, 2-Weekly, Monthly | ✅ |
-| **Number of Occurrences** | How many sessions | ✅ |
-| **Start Time** | Class start time | ✅ |
-| **Duration** | Length in minutes | ✅ |
-
-### Step 3: Class Details Tab
+### Step 2: Class Schedule
 
 | Field | Description | Required |
 |-------|-------------|----------|
-| **Class Provider** | Company/instructor | ✅ |
-| **Venue** | TEC Venue location | ✅ |
-| **Chaperone** | WordPress user or invite email | |
+| **Start Date** | First class date | Yes |
+| **Season** | Fall/Winter/Spring/Summer (auto-calculated if empty) | Yes |
+| **Recurrence** | Daily, Weekly, 2-Weekly, Monthly | Yes |
+| **Number of Occurrences** | How many sessions | Yes |
+| **Start Time** | Class start time | Yes |
+| **Duration** | Length in minutes | Yes |
 
-### Step 4: Class Pricing Tab
+### Step 3: Class Details
 
-**Fixed Pricing:**
-| Field | Description |
-|-------|-------------|
-| **Regular Price** | Standard class price |
-| **Sale Price** | Optional discounted price |
-| **Available Spots** | Maximum enrollments |
-| **Allow Waitlist** | Enable backorders |
-| **Tax Status** | Taxable, shipping only, none |
-| **Tax Class** | Standard or custom |
+| Field | Description | Required |
+|-------|-------------|----------|
+| **Class Provider** | Company/instructor | Yes |
+| **Venue** | `pta_venue` (or leftover `tribe_venue`) | Yes |
+| **Chaperone** | WordPress user or invite email | Optional |
 
-**Variable Pricing:** (check "Variable Pricing" box)
-| Field | Description |
-|-------|-------------|
-| **Minimum Attendees** | Minimum for class to run |
-| **Price at Minimum** | Price if minimum enrolled |
-| **Maximum Attendees** | Maximum capacity |
-| **Price at Maximum** | Price if maximum enrolled |
+### Step 4: Class Pricing
+
+**Fixed:** regular/sale price, spots, waitlist, tax  
+**Variable:** min/max attendees with price at min/max; commit-to-buy then payment request when final price is set
 
 ---
 
-## 📅 Automatic Event Creation
-
-### What Happens on Save
+## Automatic Event Creation
 
 When you save a Class product:
 
-1. **TEC Category Created:**
-   - Name format: `{Class Name} - {Year} - {Season}`
-   - Example: "Chess Club - 2025 - Fall"
-   - Child of "Enrichment" parent category
+1. A class category term is ensured under the native event taxonomy (naming like `{Class Name} - {Year} - {Season}` where applicable).
+2. One **`pta_event`** is created/updated per occurrence, linked to the product, matching draft/publish status.
+3. Venue is assigned from the selected `pta_venue`.
 
-2. **Events Generated:**
-   - One event per occurrence
-   - Linked to the product
-   - Same status as product (draft/publish)
+### Editing sessions
 
-3. **Venue Assigned:**
-   - Uses selected TEC Venue
-   - Address shows on product page
-
-### Event Editing
-
-- Events can be individually edited in TEC
-- Change dates for holidays/conflicts
-- Modified events marked as "Modified"
-- Original schedule preserved
+- Edit individual `pta_event` posts in WordPress admin (Events / PTA events UI as registered).
+- Prefer adjusting schedule on the product when regenerating sessions; treat one-off holiday edits carefully so the next product save does not overwrite intentional changes.
 
 ---
 
-## 💰 Pricing Models
+## Pricing Models
 
 ### Fixed Pricing
 
-Standard WooCommerce pricing:
-- Set regular/sale price
-- Customer pays at checkout
-- Order completes normally
+Customer pays at checkout; order completes normally.
 
-### Variable Pricing
+### Variable Pricing / Commit-to-Buy
 
-Price decreases as more people enroll:
-
-1. **Customer View:**
-   - Sees "Likely Price: $X - $Y"
-   - Current estimate based on commitments
-
-2. **Checkout:**
-   - Adds to cart at $0
-   - Completes "commitment" checkout
-   - Order status: "Committed"
-
-3. **Admin Finalization:**
-   - Sets final price when enrollment closes
-   - Triggers payment request emails
-   - Order status: "Awaiting Payment"
-
-4. **Customer Payment:**
-   - Receives email with payment link
-   - Pays final amount
-   - Order status: "Completed"
+1. Customer commits at $0 (or commitment flow as configured).
+2. When enrollment is finalized, admin sets final price and sends payment request.
+3. Customer pays remaining balance via WooCommerce checkout.
 
 ---
 
-## 👥 Provider Management
+## Troubleshooting
 
-### Access Provider Management
-**Products → Class Providers** (or via Classes admin page)
-
-### Provider Fields
-
-| Field | Description |
-|-------|-------------|
-| **Company Name** | Provider organization |
-| **Contact Person** | Primary contact |
-| **Emergency Contact** | Phone/email for emergencies |
-| **Website** | Provider website URL |
-
-### Using Providers
-
-1. Create provider in taxonomy
-2. Select when creating class
-3. Provider info displays on product
+| Symptom | Check |
+|---------|--------|
+| No purchase button | Product published; price/spots set; flush permalinks |
+| Events not creating | Schedule fields complete; save product (not auto-draft); Classes module enabled |
+| Old TEC dependency errors | TEC is not required — migrate leftovers with [TEC Migrator](TEC-Migrator) |
 
 ---
 
-## 📝 Shortcodes
+## Related
 
-### Class Schedule
-
-```
-[class_schedule product_id="123"]
-```
-
-Displays the schedule with:
-- Session list with dates/times
-- Venue information
-- Calendar subscription link
-- Modified/cancelled session indicators
-
-**Attributes:**
-| Attribute | Description |
-|-----------|-------------|
-| `product_id` | Class product ID |
-| `format` | list (default), table, calendar |
-
-### Class Pricing
-
-```
-[class_pricing product_id="123"]
-```
-
-For variable pricing, shows:
-- Price range
-- Current commitment count
-- Spots remaining
-
----
-
-## 🗓️ Product Page Features
-
-### Automatic Content
-
-Class products automatically display:
-
-1. **Schedule Section:**
-   - Two-column layout
-   - Venue info on left
-   - Calendar subscribe on right
-   - Session list below
-
-2. **Session Numbers:**
-   - Clickable links to TEC events
-   - Shows date and time
-   - Cancelled sessions marked
-
-3. **Calendar Subscription:**
-   - Add to Google Calendar
-   - Add to Apple Calendar
-   - Add to Outlook
-
-4. **Description:**
-   - Full product description
-   - Displays in dedicated section
-
----
-
-## 🔧 Troubleshooting
-
-### "Events not creating"
-
-1. Verify TEC is active
-2. Check schedule fields are complete
-3. Verify dates are in the future
-4. Check product is saved (not auto-draft)
-
-### "Add to Cart not showing"
-
-1. Ensure product is published
-2. Verify stock/spots available
-3. Check price is set (or variable pricing enabled)
-4. Clear caches
-
-### "Provider taxonomy error"
-
-1. Go to **Azure Plugin → Classes**
-2. Ensure module is enabled
-3. Flush permalinks (Settings → Permalinks → Save)
-
-### "Variable pricing showing $0"
-
-This is expected! Variable pricing uses commit-to-buy flow:
-1. Customer checks out at $0
-2. Admin sets final price later
-3. Customer pays actual amount
-
----
-
-## 📊 Order Flow
-
-### Fixed Price
-
-```
-Add to Cart → Checkout → Payment → Complete
-```
-
-### Variable Price
-
-```
-Add to Cart ($0) → Commit Checkout → [Awaiting Enrollment Close]
-                                    ↓
-                             Admin Sets Final Price
-                                    ↓
-                           Payment Request Email → Customer Pays → Complete
-```
-
----
-
-## ➡️ Related
-
-- **[Calendar Sync Module](Calendar-Sync-Module)** - Sync events to Outlook
-- **[Upcoming Events Module](Upcoming-Events-Module)** - Display events
-- **[Troubleshooting](Troubleshooting)** - Common issues
-
-
+- [Calendar Sync](Calendar-Sync-Module)
+- [Upcoming Events](Upcoming-Events-Module)
+- [TEC Migrator](TEC-Migrator)
+- [Volunteer Sign Up](Volunteer-Signup-Module)

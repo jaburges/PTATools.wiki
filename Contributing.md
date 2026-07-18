@@ -188,7 +188,7 @@ function exampleFunction(param) {
 
 Before submitting PR:
 1. Test on clean WordPress install
-2. Test with required plugins (TEC, WooCommerce)
+2. Test with required plugins (WooCommerce for selling modules; TEC is not required)
 3. Test with PHP 7.4 and 8.0+
 4. Test edge cases
 

@@ -1,236 +1,119 @@
-# Calendar Sync Module (TEC Integration)
+# Calendar Sync Module
 
-Synchronize Outlook calendars with The Events Calendar plugin. Create and manage TEC events from your Microsoft 365 calendars.
+Synchronize Outlook calendars into PTA Tools’ native **`pta_event`** custom post type. Outlook is the source of truth; each sync creates/updates local event posts and category terms.
+
+> **TEC retired (v3.97+).** This module no longer writes to The Events Calendar. If your site still has `tribe_events` posts, use the [TEC Migrator](TEC-Migrator) once, then keep syncing with this page.
 
 ---
 
-## 📋 Overview
+## Overview
 
 | Feature | Description |
 |---------|-------------|
-| One-way Sync | Outlook → The Events Calendar |
-| Two-way Sync | Bidirectional synchronization |
-| Category Mapping | Map Outlook calendars to TEC categories |
-| Recurring Events | Support for recurring event patterns |
-| Scheduled Sync | Automatic synchronization |
+| One-way Sync | Outlook → `pta_event` |
+| Category Mapping | Map each Outlook calendar to a `pta_event_category` |
+| Scheduled Sync | Per-mapping and global cron via PTA Tools |
+| Repair Metadata | Fix Outlook IDs / mirror bookkeeping on existing posts |
+| Sync History | Recent activity from the plugin activity log |
 
 ---
 
-## 📦 Requirements
+## Requirements
 
-- **The Events Calendar** plugin must be installed and activated
-- Azure App Registration with `Calendars.Read` (or `Calendars.ReadWrite` for two-way)
+- Calendar module auth on **PTA Tools → Calendar → Config** (M365 user + shared mailbox)
+- Azure App Registration with `Calendars.Read` (add `Calendars.ReadWrite` only if you enable two-way flows later)
+- **No The Events Calendar plugin**
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### Location
-**PTA Tools → Calendar → Calendar Sync tab**
+**PTA Tools → Calendar → Calendar Sync**
 
-> The Calendar Sync module can be enabled/disabled from **three** places — all of them are now live-wired (v3.48+):
-> - The sub-toggle under "Calendar" on the main PTA Tools settings page
-> - The large enable toggle at the top of the Calendar Sync tab
-> - The sub-toggle on the main settings page will always stay in sync with the tab toggle (they write to the same `enable_tec_integration` option).
+Related tabs:
+- **Config** — M365 authenticate / revoke, Azure credentials, global sync defaults (frequency, lookback, lookahead)
+- **Calendar Embed** — shortcode embedding (separate from sync)
+- **Upcoming Events** — `[up-next]` display
 
 ### Authentication
 
-1. Enter your **Microsoft 365 email** (the account you'll sign in with)
-2. Enter **Shared Mailbox email** (the mailbox you have delegated access to)
-3. Click **Save Settings**
-4. The **Authenticate Calendar** button appears once both emails are saved
-5. Click **Authenticate Calendar**, complete Microsoft sign-in, and grant calendar permissions
-
-> **Fixed in v3.48:** Previously, the Authenticate button could be invisible because of an undefined template variable, even with both emails saved. The Authenticate/Save flow also had a nonce/field-name mismatch that could cause silent "Invalid nonce" or "Email is required" failures.
+1. Open **Calendar → Config**
+2. Enter **Microsoft 365 email** and **Shared Mailbox email**
+3. Save, then **Authenticate Calendar** and grant permissions
+4. Return to **Calendar Sync** — the mapping UI unlocks when auth is present
 
 ### Calendar Mapping
 
-After authentication:
-
-1. Click **Fetch Available Calendars**
-2. For each calendar you want to sync:
-   - Click **Add Mapping**
+1. Click **Fetch Available Calendars** (or add mapping after calendars load)
+2. For each Outlook calendar:
    - Select the Outlook calendar
-   - Choose or create TEC category
-   - Set sync direction
-   - Configure as primary/additional
-3. Click **Save Mapping**
-
-### Mapping Options
+   - Pick an existing **`pta_event_category`** or type a new category name
+   - Enable **Sync** for that row if it should run on Sync Now / cron
+3. Save the mapping
 
 | Setting | Description |
 |---------|-------------|
 | **Outlook Calendar** | Source calendar from M365 |
-| **TEC Category** | Target category in TEC |
-| **Sync Direction** | One-way or Two-way |
-| **Primary Calendar** | Main calendar for this category |
+| **Category** | Target `pta_event_category` term |
+| **Sync enabled** | Included in Sync Now / scheduled runs |
 
-### Sync Settings
+### Global Sync Defaults (Config tab)
 
 | Setting | Description |
 |---------|-------------|
-| **Lookback Days** | How far back to sync (default: 30) |
-| **Lookahead Days** | How far forward to sync (default: 365) |
-| **Sync Frequency** | Manual, hourly, daily, weekly |
-| **Conflict Resolution** | Outlook wins or TEC wins |
-| **Recurring Events** | Enable/disable recurring sync |
+| **Lookback Days** | How far back to pull (default ~30) |
+| **Lookahead Days** | How far forward to pull (default ~365) |
+| **Sync Frequency** | Cadence for the global `azure_calendar_sync_events` hook when mappings are enabled |
+
+Per-mapping schedules can override the global cadence.
 
 ---
 
-## 🔄 Synchronization
+## Synchronization
 
 ### Manual Sync
 
-1. Go to **Azure Plugin → Calendar Sync**
+1. **PTA Tools → Calendar → Calendar Sync**
 2. Click **Sync Now**
-3. Watch progress and results
+3. Review counts / Recent Sync History
 
-### Scheduled Sync
+### Repair Metadata
 
-Configure automatic sync:
-1. Set **Sync Frequency** (hourly, daily, weekly)
-2. Save settings
-3. Sync runs automatically via WordPress cron
+Use **Repair Metadata** when posts exist but Outlook IDs or category tags are inconsistent after a migration or partial sync.
 
-### Sync Results
+### What gets written
 
-After each sync:
-- **Created:** New events added to TEC
-- **Updated:** Existing events modified
-- **Skipped:** Unchanged events
-- **Errors:** Problems encountered
+Each synced event becomes a `pta_event` post with TEC-compatible meta keys (kept on purpose for migration compatibility), including:
+
+- `_EventStartDate` / `_EventEndDate` (and UTC variants)
+- `_outlook_event_id`, `_outlook_calendar_id`, sync timestamps
+- Category term on `pta_event_category`
 
 ---
 
-## 📊 Category Mapping
+## Displaying synced events
 
-### How It Works
-
-1. Each Outlook calendar maps to a TEC category
-2. Events sync to that category
-3. Multiple calendars can map to one category
-
-### Creating Categories
-
-**From WordPress:**
-1. Go to **Events → Event Categories**
-2. Add new category
-3. Use in calendar mapping
-
-**During Mapping:**
-1. Type new category name
-2. It's created automatically
-
-### Category Hierarchy
-
-You can create hierarchical categories:
-```
-Events (parent)
-├── Meetings
-├── Classes
-└── Social
-```
+- **`[up-next]`** — see [Upcoming Events](Upcoming-Events-Module)
+- Single event URLs use the `pta_event` rewrite (`/event/<slug>/`)
+- Volunteer sheets and Classes link to `pta_event` posts, not TEC
 
 ---
 
-## 🔁 Recurring Events
+## Troubleshooting
 
-### Supported Patterns
-
-| Pattern | Example |
-|---------|---------|
-| Daily | Every day, every 2 days |
-| Weekly | Every Monday, Every Mon/Wed/Fri |
-| Monthly | 1st of month, 2nd Tuesday |
-| Yearly | January 1st |
-
-### How Recurring Events Sync
-
-1. Plugin reads recurrence pattern from Outlook
-2. Creates individual TEC events for each occurrence
-3. Links them via shared meta data
-
-### Editing Recurring Events
-
-In TEC:
-- Edit individual occurrences
-- Changes don't sync back to Outlook (unless two-way enabled)
-
-In Outlook:
-- Edit series or single occurrence
-- Next sync updates TEC accordingly
+| Symptom | Check |
+|---------|--------|
+| Sync Now disabled / warning banner | Authenticate on **Calendar → Config** |
+| No calendars listed | Shared mailbox permissions; re-auth; Graph `Calendars.Read` |
+| Events missing on homepage | Purge page cache; confirm `[up-next]` categories; see Upcoming Events docs |
+| Still seeing `tribe_events` in DB | Run [TEC Migrator](TEC-Migrator) dry-run, then commit |
 
 ---
 
-## ⚡ Performance
+## Related
 
-### Large Calendars
-
-For calendars with many events:
-1. Reduce **Lookahead Days**
-2. Use **hourly** instead of more frequent sync
-3. Enable caching
-
-### Sync Timeout
-
-If syncs timeout:
-```php
-// Add to wp-config.php
-define('WP_MEMORY_LIMIT', '512M');
-ini_set('max_execution_time', 600);
-```
-
----
-
-## 🔧 Troubleshooting
-
-### "No events syncing"
-
-1. Verify calendar mapping exists
-2. Check date range (lookback/lookahead)
-3. Confirm events exist in Outlook
-4. Check sync logs for errors
-
-### "Duplicate events"
-
-1. Events may have been manually created
-2. Check for existing events in date range
-3. Use "Outlook wins" conflict resolution
-
-### "Recurring events not appearing"
-
-1. Enable **Recurring Events** in settings
-2. Check pattern is supported
-3. Verify date range includes occurrences
-
-### "Two-way sync not working"
-
-1. Ensure `Calendars.ReadWrite` permission
-2. Set sync direction to "Two-way"
-3. Check TEC event has sync metadata
-
----
-
-## 🔐 Conflict Resolution
-
-### Outlook Wins
-
-- Changes from Outlook overwrite TEC
-- Best for Outlook as source of truth
-- Simpler, less chance of conflicts
-
-### TEC Wins
-
-- Local TEC changes preserved
-- Outlook changes only apply to new events
-- Best when TEC is primary editing location
-
----
-
-## ➡️ Related
-
-- **[Calendar Embed Module](Calendar-Embed-Module)** - Embed calendars
-- **[Classes Module](Classes-Module)** - Class products with TEC events
-- **[Upcoming Events Module](Upcoming-Events-Module)** - Display events
-
-
+- **[TEC Migrator](TEC-Migrator)** — Leave The Events Calendar
+- **[Upcoming Events](Upcoming-Events-Module)** — Frontend shortcode
+- **[Calendar Embed](Calendar-Embed-Module)** — Embed Outlook UI (not the same as sync)
+- **[Classes Module](Classes-Module)** — Class products create `pta_event` sessions

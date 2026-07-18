@@ -1,6 +1,6 @@
 # Navigation
 
-**[🏠 Home](Home)**
+**[Home](Home)**
 
 ## Getting Started
 - [Prerequisites](Prerequisites)
@@ -12,18 +12,19 @@
 - [SSO Authentication](SSO-Module)
 - [Backup to Azure](Backup-Module)
 - [Calendar Embed](Calendar-Embed-Module)
-- [Calendar Sync (TEC)](Calendar-Sync-Module)
+- [Calendar Sync](Calendar-Sync-Module)
+- [TEC Migrator](TEC-Migrator)
+- [Upcoming Events](Upcoming-Events-Module)
 - [Email via Graph](Email-Module)
 - [Newsletter](Newsletter-Module)
 - [PTA Roles](PTA-Roles-Module)
 - [Classes (WooCommerce)](Classes-Module)
-- [Event Tickets](Event-Tickets-Module)
+- [Event Tickets (WIP)](Event-Tickets-Module)
 - [Auction](Auction-Module)
 - [Product Fields](Product-Fields-Module)
 - [Donations](Donations-Module)
 - [Volunteer Sign Up](Volunteer-Signup-Module)
-- [Upcoming Events](Upcoming-Events-Module)
-- [OneDrive Media](OneDrive-Module)
+- [OneDrive Media (partial)](OneDrive-Module)
 
 ## Reference
 - [Shortcode Reference](Shortcode-Reference)
@@ -33,5 +34,3 @@
 ## Development
 - [Contributing](Contributing)
 - [Development Setup](Development)
-
-

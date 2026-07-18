@@ -1,6 +1,6 @@
 # Volunteer Sign Up Module
 
-A SignUpGenius-style volunteer coordination system. Create sign-up sheets for events, define activities with volunteer spots, and let users sign up from the frontend. Optionally link sheets to The Events Calendar events.
+A SignUpGenius-style volunteer coordination system. Create sign-up sheets for events, define activities with volunteer spots, and let users sign up from the frontend. Optionally link sheets to native **`pta_event`** posts.
 
 ---
 
@@ -8,29 +8,29 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 
 | Feature | Description |
 |---------|-------------|
-| **Sign-Up Sheets** | Create sheets for events with title, description, date, and location |
-| **TEC Integration** | Link to The Events Calendar events to auto-populate date and venue |
-| **Activities / Roles** | Define activities with names, descriptions, and spot counts |
-| **Frontend Sign-Up** | Users select activities and save; login required |
-| **Confirmation Email** | Sent immediately after sign-up with event details |
-| **Reminder Email** | Sent 1 day before the event via daily cron job |
-| **Shortcode** | `[volunteer_signup id="X"]` to embed on any page |
-| **Withdraw** | Users can remove themselves from activities |
+| **Sign-Up Sheets** | Title, description, date, location |
+| **Event link** | Optional link to a `pta_event` to auto-populate date/venue |
+| **Activities / Roles** | Names, descriptions, spot counts |
+| **Frontend Sign-Up** | Login required; guests see login prompt |
+| **Confirmation Email** | Sent after sign-up |
+| **Reminder Email** | ~1 day before event via daily cron |
+| **Shortcode** | `[volunteer_signup id="X"]` |
+| **Withdraw** | Users can remove themselves |
 
 ---
 
 ## Prerequisites
 
-- **Volunteer Sign Up** module enabled under Calendar on Main Settings
-- **The Events Calendar** (optional) — required for TEC event linking
+- **Volunteer Sign Up** enabled under Calendar on Main Settings
+- Events for the picker come from **`pta_event`** (The Events Calendar is **not** required)
 
 ---
 
 ## Enable the Module
 
-1. Go to **PTA Tools > Main Settings**
-2. Under the **Calendar** module card, check **Volunteer Sign Up**
-3. Navigate to **PTA Tools > Calendar > Volunteer Sign Up** tab
+1. **PTA Tools → Main Settings**
+2. Under **Calendar**, enable **Volunteer Sign Up**
+3. Open **PTA Tools → Calendar → Volunteer Sign Up**
 
 ---
 
@@ -38,29 +38,17 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 
 ### Creating a Sign-Up Sheet
 
-1. Click **New Sign-Up Sheet**
+1. **New Sign-Up Sheet**
 2. Fill in:
-   - **Title** — e.g. "Art Night Volunteers"
-   - **Description** — optional details for volunteers
-   - **Link to TEC Event** — selecting an event auto-populates date and location
-   - **Event Date** — date and time of the event
-   - **Event Location** — venue name or address
-   - **Status** — Open (accepting sign-ups) or Closed
-3. Add **Activities / Roles** — each with a name, optional description, and number of spots needed
-4. Click **Save Sheet**
+   - **Title**
+   - **Description** (optional)
+   - **Link to event** — pick a published upcoming `pta_event` (auto-fills date/location)
+   - **Event Date** / **Location** (manual if not linking)
+   - **Status** — Open or Closed
+3. Add **Activities / Roles**
+4. **Save Sheet**
 
-### Managing Sheets
-
-The admin table shows all sheets with:
-- Title, event date, location
-- Activity count and spots filled
-- Status badge (Open / Closed)
-- Copyable shortcode
-- Edit and Delete buttons
-
-### Embedding on a Page
-
-Copy the shortcode from the admin table and place it on any page or post:
+### Embedding
 
 ```
 [volunteer_signup id="1"]
@@ -70,42 +58,16 @@ Copy the shortcode from the admin table and place it on any page or post:
 
 ## Frontend Experience
 
-### For Logged-In Users
-
-- Sheet header with title, description, event date, and location
-- Activity cards showing:
-  - Activity name and description
-  - Spots remaining (e.g. "2 of 3 filled")
-  - Names of current volunteers
-  - Checkbox to sign up (or "Full" badge if all spots taken)
-  - Withdraw button for activities already signed up for
-- **Save** button to commit selections
-- Success/error messages after saving
-
-### For Guests
-
-- A login/register prompt is shown instead of the sign-up form
-- After logging in, the user is returned to the sign-up sheet
-
-### Closed Sheets
-
-- A "This sign-up sheet is closed" message is displayed
-- No sign-up actions are available
+- Logged-in users see activities, spots, save/withdraw
+- Guests see login/register prompt
+- Closed sheets show a closed message only
 
 ---
 
 ## Emails
 
-### Confirmation Email
-
-Sent immediately when a user saves their sign-up. Includes:
-- Event name (sheet title)
-- Activities they signed up for
-- Event date and location
-
-### Reminder Email
-
-A daily scheduled job (`azure_volunteer_send_reminders`) checks for events happening within the next 24 hours and sends reminders to all signed-up volunteers. Each user receives at most one reminder per sign-up.
+- **Confirmation** — immediately on save
+- **Reminder** — daily job `azure_volunteer_send_reminders` for events in the next ~24 hours
 
 ---
 
@@ -113,25 +75,11 @@ A daily scheduled job (`azure_volunteer_send_reminders`) checks for events happe
 
 | Table | Purpose |
 |-------|---------|
-| `wp_azure_volunteer_sheets` | Sheet definitions: title, description, TEC event link, date, location, status |
-| `wp_azure_volunteer_activities` | Activities within a sheet: name, description, spots needed, sort order |
-| `wp_azure_volunteer_signups` | User sign-ups: activity ID, user ID, timestamp, reminder sent flag |
+| `wp_azure_volunteer_sheets` | Sheets (`pta_event_id`, date, location, status) |
+| `wp_azure_volunteer_activities` | Activities / spots |
+| `wp_azure_volunteer_signups` | User sign-ups + reminder flag |
 
-Tables are created automatically via `dbDelta()` on plugin activation or upgrade. The `activity_user` unique key prevents duplicate sign-ups.
-
----
-
-## Shortcode Reference
-
-### `[volunteer_signup]`
-
-```
-[volunteer_signup id="1"]
-```
-
-| Parameter | Default | Required | Description |
-|-----------|---------|----------|-------------|
-| `id` | - | Yes | Sign-up sheet ID |
+Created via `dbDelta()` on activate/upgrade. Unique key prevents duplicate activity/user pairs.
 
 ---
 
@@ -139,26 +87,23 @@ Tables are created automatically via `dbDelta()` on plugin activation or upgrade
 
 ### Sheet Not Displaying
 
-- Ensure Volunteer Sign Up module is enabled
-- Verify the sheet ID in the shortcode matches an existing sheet
-- Check the sheet status is "Open" (closed sheets show a message, not the form)
+- Module enabled; valid sheet ID; sheet Open if you expect the form
 
-### TEC Events Not in Dropdown
+### Events Not in Dropdown
 
-- Install and activate The Events Calendar plugin
-- Events must be published with a future start date
+- Publish upcoming **`pta_event`** posts (Calendar Sync or manually)
+- TEC is not required; if you still only have `tribe_events`, run [TEC Migrator](TEC-Migrator)
 
 ### Reminder Emails Not Sending
 
-- Ensure WordPress cron is running (check PTA Tools > System > Schedules)
-- The `azure_volunteer_send_reminders` job should appear in scheduled jobs
-- Check that event dates are set correctly on the sheets
+- Check **PTA Tools → System → Schedules** for `azure_volunteer_send_reminders`
+- Confirm event dates on sheets
 
 ---
 
 ## Related
 
-- **[Calendar Sync Module](Calendar-Sync-Module)** — Sync Outlook calendars to TEC
-- **[Upcoming Events Module](Upcoming-Events-Module)** — Display upcoming TEC events
-- **[Shortcode Reference](Shortcode-Reference)** — All shortcodes
-- **[Donations Module](Donations-Module)** — Checkout donations
+- [Calendar Sync](Calendar-Sync-Module)
+- [Upcoming Events](Upcoming-Events-Module)
+- [TEC Migrator](TEC-Migrator)
+- [Shortcode Reference](Shortcode-Reference)

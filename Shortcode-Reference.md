@@ -13,7 +13,7 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[azure_user_info]` | SSO | Display user information |
 | `[azure_calendar]` | Calendar Embed | Full calendar display |
 | `[azure_calendar_events]` | Calendar Embed | Event list |
-| `[up-next]` | Upcoming Events | TEC events display |
+| `[up-next]` | Upcoming Events | Native `pta_event` upcoming list |
 | `[class_schedule]` | Classes | Class schedule |
 | `[class_pricing]` | Classes | Class pricing info |
 | `[azure_email_form]` | Email | Contact form |
@@ -26,7 +26,7 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[pta-donate]` | Donations | Standalone donation form |
 | `[volunteer_signup id="X"]` | Volunteer Sign Up | Event volunteer sign-up sheet |
 
-**Product-based (no shortcodes):** Classes, Newsletter, Event Tickets, Auction, and Product Fields use WooCommerce product pages and cart/checkout.
+**Product-based (no shortcodes):** Classes, Newsletter, Auction, and Product Fields use WooCommerce product pages and cart/checkout. **Event Tickets** is WIP and also product-based when enabled.
 
 ---
 
@@ -133,7 +133,7 @@ Displays an event list.
 
 ### up-next
 
-Displays upcoming TEC events.
+Displays upcoming native `pta_event` posts.
 
 ```
 [up-next 

@@ -63,9 +63,10 @@ Choose which modules to enable:
 - ☑️ Calendar Integration
 - ☑️ Newsletter
 - ☑️ PTA Roles
-- ☑️ OneDrive Media
+- ☐ OneDrive Media *(optional — implemented but not fully tested)*
+- ☐ Event Tickets *(WIP — leave off unless developing)*
 
-> 💡 You can always enable/disable modules later from the main dashboard.
+> You can always enable/disable modules later from the main dashboard.
 
 ### 2.3 Azure App Registration
 
@@ -83,7 +84,7 @@ The wizard guides you through each enabled module:
 - **Backup**: Enter Azure Storage credentials
 - **PTA Roles**: Import default tables, pull from Azure AD
 - **SSO**: Configure login button and default role
-- **OneDrive**: Authorize access and select folder
+- **OneDrive** (if enabled): Authorize access and select folder — verify sync on staging before production
 
 ### 2.5 Summary
 
@@ -173,7 +174,8 @@ Now that you have the basics working, explore more modules:
 |------|-------------------|
 | Send email newsletters | Newsletter |
 | Show Outlook calendar on site | Calendar Embed |
-| Sync events to The Events Calendar | Calendar Sync |
+| Sync Outlook → native `pta_event` | Calendar Sync |
+| Leave The Events Calendar | TEC Migrator |
 | Send reliable transactional emails | Email |
 | Back up to cloud | Backup |
 | Manage volunteer roles | PTA Roles |

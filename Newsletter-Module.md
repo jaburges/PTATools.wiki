@@ -86,7 +86,7 @@ https://yourdomain.com/wp-json/azure-plugin/v1/newsletter/webhook/mailgun
 | **Spacer** | Adjustable vertical spacing |
 | **Social** | Social media icon links |
 | **Latest Posts** | Dynamic WordPress posts |
-| **Upcoming Events** | TEC events integration |
+| **Upcoming Events** | `[up-next]` / `{upcoming-events}` from `pta_event` |
 | **HTML** | Custom HTML code |
 
 #### WordPress Integration Blocks

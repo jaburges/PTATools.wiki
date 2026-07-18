@@ -257,8 +257,8 @@ Recommended settings:
 
 ## ➡️ Related
 
-- **[Calendar Sync Module](Calendar-Sync-Module)** - Sync to The Events Calendar
-- **[Upcoming Events Module](Upcoming-Events-Module)** - Display TEC events
+- **[Calendar Sync Module](Calendar-Sync-Module)** — Sync Outlook → `pta_event`
+- **[Upcoming Events Module](Upcoming-Events-Module)** — Display `pta_event` posts
 - **[Troubleshooting](Troubleshooting)** - Common issues
 
 

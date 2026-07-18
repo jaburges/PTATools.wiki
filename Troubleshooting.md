@@ -247,13 +247,14 @@ To test or re-configure initial settings:
 
 ### "Events not creating"
 
-**Symptoms:** TEC events not generated
+**Symptoms:** Class sessions (`pta_event`) not generated
 
 **Solutions:**
-1. Verify The Events Calendar is active
+1. Ensure Classes module is enabled (TEC is not required)
 2. Check all schedule fields are complete
 3. Ensure dates are in the future
 4. Save product (not auto-draft)
+5. If only old `tribe_events` remain, run [TEC Migrator](TEC-Migrator)
 
 ### "Provider taxonomy error"
 
@@ -291,13 +292,14 @@ To test or re-configure initial settings:
 2. Verify the sheet ID in the shortcode: `[volunteer_signup id="1"]`
 3. Ensure the sheet status is "Open"
 
-### "TEC Events Not in Dropdown"
+### "Events Not in Dropdown" (Volunteer Sign Up)
 
 **Symptoms:** No events shown when creating a sheet
 
 **Solutions:**
-1. Ensure **The Events Calendar** plugin is active
-2. Events must be published and have a future start date
+1. Publish upcoming **`pta_event`** posts (Calendar Sync or manual)
+2. The Events Calendar is not required
+3. Migrate leftover TEC posts with [TEC Migrator](TEC-Migrator) if needed
 
 ---
 
@@ -331,34 +333,14 @@ To test or re-configure initial settings:
 1. Update to v3.46+ which sets explicit text color on donation buttons
 2. This is caused by themes that override default button colors — the fix ensures buttons always have visible dark text
 
-### "Calendar Sync enable toggle won't stay on"
+### "Calendar Sync: Authenticate / mappings unavailable"
 
-**Symptoms:** Clicking the big enable toggle at the top of the Calendar Sync page visually flips but reverts or doesn't save
-
-**Solutions:**
-1. Update to v3.48+ — the toggle was using a class that had no JavaScript handler bound, so clicks were never persisted. It now uses the universal module-toggle handler that every other module uses.
-2. Also fixed in v3.48: the sub-toggle under "Calendar" on the main settings page now correctly flips only its own state instead of re-colouring the whole card.
-
-### "Calendar Sync: Authenticate Calendar button never appears"
-
-**Symptoms:** You've saved your M365 email and mailbox email but the "Authenticate Calendar" button never shows up
+**Symptoms:** Calendar Sync tab shows a warning that auth is missing, or Sync Now is blocked.
 
 **Solutions:**
-1. Update to v3.48+ — the button was gated on an undefined template variable (`$tec_calendar_email`) that was impossible to ever be non-empty. It now appears correctly once both M365 and mailbox emails are saved.
-
-### "Calendar Sync AJAX fails with 'Invalid nonce' or 'Email is required'"
-
-**Symptoms:** Save Settings or Authenticate Calendar returns an error even with correct input
-
-**Solutions:**
-1. Update to v3.48+ — fixed two bugs: (a) the `azureTecAdmin` nonce was being generated with one action but verified with another; (b) the authorize AJAX read `$_POST['email']` while the JS sent `user_email`.
-
-### "Calendar Sync 'Save Settings' does nothing"
-
-**Symptoms:** Entering emails and clicking Save Settings shows no error but nothing actually saves; Authenticate Calendar button never appears even after Save.
-
-**Solutions:**
-1. Update to v3.49+ — the `azure_save_tec_calendar_email`, `azure_tec_calendar_authorize` and `azure_tec_calendar_check_auth` AJAX actions were registered in **two** classes (`class-admin.php` and `class-tec-integration-ajax.php`). WordPress fires them in registration order and `wp_send_json_*()` calls `wp_die()`, so the first handler won every time. The duplicates have been removed and `Azure_TEC_Integration_Ajax` is now always instantiated in admin so its handlers fire immediately after toggling the module on.
+1. Complete M365 + shared mailbox auth on **PTA Tools → Calendar → Config** (not the retired TEC integration UI).
+2. Current builds sync Outlook → **`pta_event`** only. The Events Calendar plugin is not required.
+3. If you still see TEC-named AJAX errors from very old docs/screenshots, upgrade past v3.97 — those `class-tec-*` handlers were removed.
 
 ### "PTA Roles module toggle won't save / keeps reverting"
 
