@@ -71,4 +71,5 @@ If you need ticketing in production today, plan on finishing QA for this module 
 
 - [Classes Module](Classes-Module)
 - [Upcoming Events](Upcoming-Events-Module)
+- [Admin screens](Admin-Screens)
 - [Calendar Sync](Calendar-Sync-Module)

@@ -20,7 +20,7 @@ Create, design, and send beautiful email newsletters to your WordPress users and
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → Newsletter → Settings**
+**PTA Tools → Newsletter → Settings**
 
 ### Sending Services
 
@@ -64,7 +64,7 @@ https://yourdomain.com/wp-json/azure-plugin/v1/newsletter/webhook/mailgun
 ## 📧 Email Editor
 
 ### Location
-**Azure Plugin → Newsletter → New Campaign**
+**PTA Tools → Newsletter → New Campaign**
 
 ### 4-Step Workflow
 
@@ -135,7 +135,7 @@ Apply styling to selected elements:
 ## 📊 Analytics & Statistics
 
 ### Location
-**Azure Plugin → Newsletter → Statistics**
+**PTA Tools → Newsletter → Statistics**
 
 ### Overview Metrics
 
@@ -181,7 +181,7 @@ For each campaign, see which links were clicked most.
 ## 👥 Subscriber Lists
 
 ### Location
-**Azure Plugin → Newsletter → Lists**
+**PTA Tools → Newsletter → Lists**
 
 ### List Types
 
@@ -241,7 +241,7 @@ Before sending, check your email's spam score:
 ## 📋 Campaign Management
 
 ### Location
-**Azure Plugin → Newsletter → Campaigns**
+**PTA Tools → Newsletter → Campaigns**
 
 ### Campaign List
 
@@ -273,7 +273,7 @@ Save work-in-progress newsletters:
 ## 📝 Templates
 
 ### Location
-**Azure Plugin → Newsletter → Templates**
+**PTA Tools → Newsletter → Templates**
 
 ### Default Templates
 
@@ -317,6 +317,12 @@ Save any design as a template:
 |---------|-------------|
 | **Create WP Pages** | Auto-create page for each newsletter |
 | **Archive Category** | Category for newsletter pages |
+
+Published campaign pages are listed on the front end with `[newsletter-archive]`. Archive views strip leftover email chrome so they read as web pages.
+
+### Front-end signup
+
+Place `[pta_newsletter_signup]` on any page (footer, Join, etc.). Attributes are in the [Shortcode Reference](Shortcode-Reference).
 
 ---
 
@@ -386,7 +392,7 @@ The Newsletter module creates these tables:
 
 ### Database Management
 
-**Azure Plugin → Newsletter → Settings → Database Management**
+**PTA Tools → Newsletter → Settings → Database Management**
 
 - **Create Tables** - Create/repair tables (safe)
 - **Reset Data** - Delete all newsletter data (destructive!)

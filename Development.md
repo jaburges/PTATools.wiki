@@ -33,8 +33,10 @@ For testing Azure features:
 
 ### Plugin Structure
 
+The public [jaburges/PTATools](https://github.com/jaburges/PTATools) repo is the WordPress plugin (`Azure Plugin/`) plus its PHP tests. Site salvage, summer-placeholder assets, and `ios-app/` are gitignored. The board iOS app is [jaburges/PTA-Tools-iOSApp](https://github.com/jaburges/PTA-Tools-iOSApp) (private).
+
 ```
-microsoft-wp/
+Azure Plugin/
 ├── azure-plugin.php      # Main entry point
 ├── includes/             # Core PHP classes
 │   ├── class-admin.php           # Admin UI

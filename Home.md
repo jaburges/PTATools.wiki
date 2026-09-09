@@ -2,22 +2,30 @@
 
 Welcome to the PTA Tools plugin documentation. This guide covers Microsoft 365 and WooCommerce integration for PTAs, nonprofits, and schools. (Also known as **Microsoft WP**.)
 
-## Module status (as of v3.141)
+The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay in the repo. Site salvage, summer-placeholder assets, and the board **iOS app** are not published here. The iOS app lives in the private repo [jaburges/PTA-Tools-iOSApp](https://github.com/jaburges/PTA-Tools-iOSApp).
+
+**How to use the admin UI:** start at [Admin screens](Admin-Screens) — every PTA Tools menu item and tab, in order.
+
+## Module status (as of v3.147.79)
 
 | Module | Status | Notes |
 |--------|--------|-------|
-| SSO | Stable | Azure AD login, sync, exclusion list |
+| SSO | Stable | Entra ID login, claims mapping, exclusion list; also accepts the iOS app id_token audience |
 | Backup | Stable | Azure Blob backups + restore |
 | Calendar Embed | Stable | Outlook calendar shortcodes |
 | Calendar Sync | Stable | Outlook → native `pta_event` CPT (TEC retired) |
-| Upcoming Events | Stable | `[up-next]` reads `pta_event` |
-| Email | Stable | Microsoft Graph / ACS routing |
-| Newsletter | Stable | Editor, campaigns, tracking |
+| Upcoming Events | Stable | `[up-next]`, `[nl-now-next]`, `[ptsa-meetings]` |
+| Email | Stable | Graph / ACS routing — **PTA Tools → Emails** (Logs / Sending / Settings) |
+| Newsletter | Stable | Editor, campaigns, `[pta_newsletter_signup]`, `[newsletter-archive]` |
 | PTA Roles | Stable | Org chart, O365 groups, Forminator |
+| Membership | Stable | Paid members this year, CSV, `[parent-directory]` |
+| User Management | Stable | Family hierarchy, role editor, header account menu |
 | Classes | Stable | WooCommerce class products → `pta_event` sessions |
-| Auction | Stable | Bidding, Buy It Now, winner checkout |
+| Auction | Stable | Bidding, Buy It Now, winner checkout, `[auction-display]` |
 | Product Fields | Stable | Checkout fields + children profiles |
-| Donations | Stable | Round-up, campaigns, `[pta-donate]` |
+| Donations | Stable | Round-up, campaigns, gift products, `[pta-donate]`, **WAG** thermometer |
+| Selling Reports | Stable | Saved WooCommerce order report layouts + CSV |
+| Selling Rules | Stable | Product ordered → designed email |
 | Volunteer Sign Up | Stable | Sheets linked to `pta_event` |
 | **Event Tickets** | **WIP** | Seating / QR / Wallet / check-in code exists; not production-ready |
 | **OneDrive Media** | **Partial** | Implemented; sync/repair **not fully tested** end-to-end |
@@ -32,6 +40,7 @@ Welcome to the PTA Tools plugin documentation. This guide covers Microsoft 365 a
 - **[Quick Start](Quick-Start)** — Get up and running
 - **[Installation](Installation)** — Detailed installation guide
 - **[Azure App Registration](Azure-App-Registration)** — Setting up your Azure app
+- **[Admin screens](Admin-Screens)** — Every PTA Tools menu and tab
 
 ### Module Guides
 - **[SSO Authentication](SSO-Module)**
@@ -43,11 +52,14 @@ Welcome to the PTA Tools plugin documentation. This guide covers Microsoft 365 a
 - **[Email via Graph API](Email-Module)**
 - **[Newsletter](Newsletter-Module)**
 - **[PTA Roles](PTA-Roles-Module)**
+- **[Membership](Membership-Module)**
+- **[User Management](User-Management-Module)**
+- **[Selling](Selling-Module)** — Auction, Classes, Fields, Donations, Reports, Rules
 - **[Classes (WooCommerce)](Classes-Module)**
 - **[Event Tickets](Event-Tickets-Module)** *(WIP)*
 - **[Auction](Auction-Module)**
 - **[Product Fields](Product-Fields-Module)**
-- **[Donations](Donations-Module)**
+- **[Donations](Donations-Module)** — including WAG / Donation Items
 - **[Volunteer Sign Up](Volunteer-Signup-Module)**
 - **[OneDrive Media](OneDrive-Module)** *(not fully tested)*
 
@@ -69,14 +81,17 @@ Welcome to the PTA Tools plugin documentation. This guide covers Microsoft 365 a
 | **SSO Login** | Users sign in with Microsoft 365 |
 | **Automated Backups** | Azure Blob Storage backups and restore |
 | **Calendar Integration** | Embed Outlook calendars; sync into native `pta_event` posts |
-| **Graph API Email** | Send mail through Microsoft |
-| **Newsletter** | Visual editor, campaigns, analytics |
+| **Graph API Email** | Send mail through Microsoft; per-service routing table |
+| **Newsletter** | Visual editor, campaigns, public archive, signup form |
 | **Role Management** | Volunteers, departments, O365 group sync |
+| **Membership** | Paid member counts, CSV, parent directory |
+| **User Management** | Families, capability matrix, cached-safe header menu |
 | **Class Products** | Sell classes with automatic `pta_event` sessions |
 | **Event Tickets** | *(WIP)* Seating, QR, Apple Wallet, check-in |
 | **Auction** | Bidding, max bid, Buy It Now, winner checkout |
 | **Product Fields** | Custom checkout fields with children profiles |
-| **Donations** | Round-up, campaign goals, `[pta-donate]` |
+| **Donations / WAG** | Round-up, gift products, suggested giving levels, campaign thermometer |
+| **Order reports & rules** | Saved CSVs; “product ordered → email staff” |
 | **Volunteer Sign Up** | Sign-up sheets linked to `pta_event` |
 | **Media Integration** | *(partial)* OneDrive/SharePoint media storage |
 
@@ -95,7 +110,9 @@ First-time users get a guided setup wizard:
 3. Connect to Azure
 4. Configure each enabled module
 
-Reset from **System → Logs → Danger Zone** if you need to re-run it.
+Day-to-day work is then **PTA Tools →** each module. Walk every screen in [Admin screens](Admin-Screens).
+
+Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ---
 
@@ -113,7 +130,8 @@ Reset from **System → Logs → Danger Zone** if you need to re-run it.
 
 ## Quick Links
 
-- **[GitHub Repository](https://github.com/jaburges/PTATools)** — Source code and issues
+- **[GitHub Repository](https://github.com/jaburges/PTATools)** — WordPress plugin source and issues
+- **[Admin screens](Admin-Screens)** — how to use each PTA Tools page
 - **[Quick Start Guide](Quick-Start)**
 - **[Troubleshooting](Troubleshooting)**
 
@@ -121,10 +139,10 @@ Reset from **System → Logs → Danger Zone** if you need to re-run it.
 
 ## Plugin Version
 
-**Current Version:** 3.141.12  
+**Current Version:** 3.147.79  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
-**Requires WooCommerce:** Classes, Auction, Product Fields, Donations (and Event Tickets when enabled)  
+**Requires WooCommerce:** Classes, Auction, Product Fields, Donations, Membership counts, Selling Reports/Rules (and Event Tickets when enabled)  
 **Does not require:** The Events Calendar  
 **License:** GPL v2 or later
 

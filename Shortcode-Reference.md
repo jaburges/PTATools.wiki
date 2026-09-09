@@ -24,9 +24,23 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[pta-department-vp]` | PTA | Department VP |
 
 | `[pta-donate]` | Donations | Standalone donation form |
+| `[WAG]` / `[wag]` | Donations | Suggested giving levels + optional thermometer |
+| `[Donation-progress]` / `[donation-progress]` | Donations | Standalone campaign thermometer |
+| `[donations-list]` | Donations | Public gift table (no names or emails) |
 | `[volunteer_signup id="X"]` | Volunteer Sign Up | Event volunteer sign-up sheet |
+| `[parent-directory]` | Membership | Paid parent directory (login required) |
+| `[pta_newsletter_signup]` | Newsletter | Public subscribe form |
+| `[newsletter-archive]` | Newsletter | List of published newsletter pages |
+| `[nl-now-next]` | Upcoming Events | Compact this-week / next-week block for emails |
+| `[ptsa-meetings]` / `[PTSA-meetings]` | Calendar | Board meeting list with attachments |
+| `[auction-display]` | Auction | Live auction item grid |
+| `[pta_user_dropdown]` | User Management | Header account dropdown |
+| `[user-account-dropdown]` / `[user-account-menu]` | User Management | Same family of header account UI |
+| `[azure_contact_form]` | Email | Contact form (use this; not `azure_email_form`) |
+| `[pta-role-card]` / `[role-description]` | PTA | Single role card / description |
+| `[pta-user-roles]` | PTA | Roles held by a user |
 
-**Product-based (no shortcodes):** Classes, Newsletter, Auction, and Product Fields use WooCommerce product pages and cart/checkout. **Event Tickets** is WIP and also product-based when enabled.
+**Product-based (few or no shortcodes):** Classes, Auction products, Product Fields, and Event Tickets *(WIP)* use WooCommerce product pages and cart/checkout. Newsletter campaigns are sent from admin; the signup and archive shortcodes are the public pieces.
 
 ---
 
@@ -154,9 +168,48 @@ Displays upcoming native `pta_event` posts.
 | `show-time` | "true" | Show event times |
 | `link-titles` | "true" | Clickable titles |
 | `show-empty` | "true" | Show empty weeks |
+| `show-join-meeting` | "true" | Teams / join links when present |
+| `show-coming-up` | "true" | Extra “Coming up” window after next week |
+| `coming-up-days` | "30" | Days in that window |
+| `coming-up-title` | "Coming up" | Heading for that window |
+| `theme` | Admin default | Named theme from **Calendar → Upcoming** |
 | `empty-message` | "No upcoming events." | Empty message |
 | `this-week-title` | "This Week" | Current week heading |
 | `next-week-title` | "Next Week" | Next week heading |
+
+### nl-now-next
+
+Compact this-week / next-week list for newsletter HTML (few events, optional links).
+
+```
+[nl-now-next limit="6" enable_links="false"]
+```
+
+| Attribute | Default | Description |
+|-----------|---------|-------------|
+| `week-start` | "monday" | monday or sunday |
+| `exclude-categories` | "" | Categories to hide |
+| `limit` | 6 | Max events per week (1–8) |
+| `enable_links` | "false" | Link titles to the event |
+
+### ptsa-meetings
+
+Lists events in the board-meetings category/taxonomy, with agenda packets when attached.
+
+```
+[ptsa-meetings upcoming="true" limit="6"]
+```
+
+| Attribute | Default | Description |
+|-----------|---------|-------------|
+| `upcoming` | "false" | Future meetings only |
+| `limit` | "-1" | Max rows (`-1` = all) |
+| `order` | "ASC" | ASC or DESC |
+| `show_attachments` | "true" | Agenda / packet links |
+| `show_location` | "true" | Venue |
+| `show_join` | "true" | Join-meeting URL |
+| `show_time` | "true" | Start time |
+| `empty` | "" | Message when none match |
 
 ---
 
@@ -191,20 +244,25 @@ Displays class pricing.
 
 ## 📧 Email Module
 
-### azure_email_form
+### azure_contact_form
 
-Displays a contact form.
+Displays a contact form. The recipient is bound into the form nonce so a visitor cannot rewrite the To address.
 
 ```
-[azure_email_form to="info@org.net" subject="Contact"]
+[azure_contact_form to="info@org.net" subject="Website Inquiry"]
 ```
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
 | `to` | Admin email | Recipient |
-| `subject` | "Contact Form" | Subject line |
-| `success` | "Sent!" | Success message |
-| `button` | "Send" | Button text |
+| `subject` | "Contact Form Submission" | Subject line |
+| `success_message` | Thank-you text | Success message |
+| `error_message` | Error text | Failure message |
+| `show_name` / `show_email` / `show_phone` / `show_subject` | name & email on | Field toggles |
+| `required_fields` | `name,email,message` | Comma-separated |
+| `button_text` | "Send Message" | Submit label |
+
+`[azure_email_status]` and `[azure_email_queue]` are admin-oriented status/queue snippets, not typical page content.
 
 ---
 
@@ -331,9 +389,11 @@ All shortcodes output with namespaced classes:
 
 ## Donations Module
 
-### `[pta-donate]` - Standalone Donation Form
+See [Donations](Donations-Module) for campaigns, checkout round-up, gift products, and WAG admin settings.
 
-Displays a donation form with quick-pick amounts, optional custom input, campaign progress bar, and add-to-cart functionality.
+### `[pta-donate]`
+
+Standalone donation form (quick amounts, optional custom, optional gift-product buttons).
 
 ```
 [pta-donate]
@@ -343,18 +403,41 @@ Displays a donation form with quick-pick amounts, optional custom input, campaig
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `campaign_id` | Default campaign | Specific campaign ID to donate to |
-| `amounts` | `5,10,25,50` | Comma-separated quick-pick dollar amounts |
-| `show_custom` | `yes` | Show custom amount input (`yes`/`no`) |
+| `campaign_id` | Default campaign | Specific campaign ID |
+| `amounts` | Site Quick Amounts | Comma-separated dollar amounts |
+| `show_custom` | `yes` | Custom amount input (`yes`/`no`) |
 | `button_text` | `Donate Now` | Submit button text |
 
-**How it works:**
-- Donor selects a quick amount or enters a custom value
-- Clicking the button adds the donation as a WooCommerce cart fee
-- User is directed to checkout to complete the donation
-- Campaign progress is updated after order completion
+Checkout round-up is configured under **Selling → Donations** and has no shortcode.
 
-**Note:** The checkout donation widget (round-up and quick buttons) is configured in the admin settings and doesn't use a shortcode.
+### `[WAG]` / `[wag]`
+
+Suggested giving levels (usually three mapped WooCommerce variations) plus the campaign thermometer when **Display progress bar** is on. Hidden entirely when Donation Items is disabled. Copy, colors, and mappings come from admin — the shortcode has no attributes.
+
+```
+[WAG]
+```
+
+### `[Donation-progress]` / `[donation-progress]`
+
+Standalone thermometer for a campaign. Use when the bar should live on a different page than `[WAG]`.
+
+```
+[Donation-progress campaign="WAG"]
+[donation-progress campaign="3"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `campaign` | `WAG` | Campaign name, or numeric ID. `WAG` follows the Donation Items campaign dropdown. |
+
+### `[donations-list]`
+
+Public table of recent gifts: date, role (Parent / Staff / Guest), product or amount. Never includes names or emails.
+
+```
+[donations-list limit="25"]
+```
 
 ---
 
@@ -381,14 +464,103 @@ Displays a volunteer sign-up sheet on the frontend.
 
 ---
 
+## Membership
+
+### `[parent-directory]` / `[Parent-directory]`
+
+Paid-family directory. Guests see a login shell; only members/staff can view rows.
+
+```
+[parent-directory]
+[parent-directory show_email="true" show_cell="false"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `show_email` | `false` | Include email column |
+| `show_cell` | `false` | Include cell column |
+
+---
+
+## Newsletter
+
+### `[pta_newsletter_signup]`
+
+Public subscribe form (REST). Optional terms checkbox.
+
+```
+[pta_newsletter_signup heading="Get the newsletter" compact="no"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `heading` | Subscribe to the Newsletter | Form heading |
+| `button_text` | Subscribe | Submit label |
+| `show_terms` | `yes` | Terms / privacy checkbox |
+| `terms_url` | "" | Terms page |
+| `privacy_url` | Site privacy policy | Privacy page |
+| `redirect_after` | "" | URL after success |
+| `compact` | `no` | Tighter layout |
+
+### `[newsletter-archive]` / `[newsletter_archive]`
+
+Lists child pages of the Newsletters parent (published campaigns).
+
+```
+[newsletter-archive order="DESC" limit="12"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `parent` | Auto-detect | Parent page ID or slug |
+| `order` | `DESC` | `ASC` or `DESC` |
+| `limit` | `0` (all) | Max items |
+| `empty` | No newsletters… | Empty message |
+
+---
+
+## Auction
+
+### `[auction-display]`
+
+Grid of active auction products. Visitors see a coming-soon message until **Selling → Auction** turns display live (admins always see the grid).
+
+```
+[auction-display]
+```
+
+No attributes — layout (columns, etc.) is set on the Auction admin tab.
+
+---
+
+## User Management
+
+### `[pta_user_dropdown]`
+
+Compact header account menu.
+
+```
+[pta_user_dropdown]
+```
+
+### `[user-account-dropdown]` / `[user-account-menu]`
+
+Same family of header UI. Cached pages hydrate the signed-in menu via AJAX so a guest cache never shows someone else’s name. Configure the menu under **PTA Tools → User Management → Account Menu**.
+
+---
+
 ## Related
 
-- **[SSO Module](SSO-Module)** - SSO shortcode details
-- **[Calendar Embed Module](Calendar-Embed-Module)** - Calendar shortcodes
-- **[Upcoming Events Module](Upcoming-Events-Module)** - Upcoming shortcode
-- **[Classes Module](Classes-Module)** - Class shortcodes
-- **[PTA Roles Module](PTA-Roles-Module)** - PTA shortcodes
-- **[Donations Module](Donations-Module)** - Donations shortcode and checkout widget
-- **[Volunteer Sign Up Module](Volunteer-Signup-Module)** - Volunteer sign-up shortcode
+- **[Admin screens](Admin-Screens)** — where each shortcode is configured
+- **[SSO Module](SSO-Module)**
+- **[Calendar Embed Module](Calendar-Embed-Module)**
+- **[Upcoming Events Module](Upcoming-Events-Module)**
+- **[Classes Module](Classes-Module)**
+- **[PTA Roles Module](PTA-Roles-Module)**
+- **[Donations Module](Donations-Module)**
+- **[Membership Module](Membership-Module)**
+- **[Newsletter](Newsletter-Module)**
+- **[User Management](User-Management-Module)**
+- **[Volunteer Sign Up Module](Volunteer-Signup-Module)**
 
 

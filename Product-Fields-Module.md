@@ -27,9 +27,9 @@ Parents can manage multiple child profiles on their **My Account** page. During 
 
 ## Enable the Module
 
-1. Go to **PTA Tools > Main Settings**
-2. Under the **Selling** card, check **Product Fields**
-3. Navigate to **PTA Tools > Selling > Product Fields** tab
+1. Go to **PTA Tools → Dashboard**
+2. Under the **Selling** card, enable **Product Fields**
+3. Open **PTA Tools → Selling → Product Fields**
 
 ---
 

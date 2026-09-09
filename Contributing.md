@@ -58,7 +58,11 @@ git clone https://github.com/YOUR-USERNAME/PTATools.git
 cd /path/to/wordpress/wp-content/plugins/
 
 # Link or move the cloned repo
-ln -s /path/to/microsoft-wp azure-plugin
+ln -s /path/to/PTATools/"Azure Plugin" "Azure Plugin"
+
+# Plugin PHP tests stay in this repo. Do not add ios-app, salvage, or
+# summer-placeholder — they are gitignored. The iOS app is a separate
+# private repo: https://github.com/jaburges/PTA-Tools-iOSApp
 ```
 
 ### Install Dependencies

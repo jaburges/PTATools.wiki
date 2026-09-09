@@ -19,7 +19,7 @@ Manage organizational roles, departments, and volunteer assignments with optiona
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → PTA Roles**
+**PTA Tools → PTA Roles**
 
 ### Initial Setup
 
@@ -104,7 +104,7 @@ Manage organizational roles, departments, and volunteer assignments with optiona
 ## 🔄 O365 Groups Sync
 
 ### Location
-**Azure Plugin → PTA Groups**
+**PTA Tools → PTA Groups**
 
 ### Prerequisites
 - Azure App Registration with `Group.ReadWrite.All` permission

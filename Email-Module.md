@@ -18,7 +18,13 @@ Send WordPress emails through Microsoft Graph API for reliable delivery and bett
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → Email**
+**PTA Tools → Emails**
+
+| Tab | Use it to |
+|-----|-----------|
+| **Email Logs** | Search sent mail, status, errors |
+| **Sending** | Per-service routing (which WordPress mail goes through Graph, ACS, Mailgun, …) |
+| **Settings** | Module toggle, From name/address, credentials, queue display |
 
 ### Prerequisites
 - Azure App Registration with `Mail.Send` permission (delegated or application)
@@ -67,7 +73,7 @@ When enabled, the plugin:
 ## 📊 Email Logging
 
 ### Location
-**Azure Plugin → Email Logs**
+**PTA Tools → Emails → Email Logs**
 
 ### Logged Information
 
@@ -89,26 +95,13 @@ When enabled, the plugin:
 
 ## 📝 Shortcode
 
-### Email Form
+### Contact form
 
 ```
-[azure_email_form]
+[azure_contact_form to="info@org.net" subject="Website Inquiry"]
 ```
 
-Creates a simple contact form.
-
-**Attributes:**
-| Attribute | Default | Description |
-|-----------|---------|-------------|
-| `to` | Admin email | Recipient |
-| `subject` | "Contact Form" | Email subject |
-| `success` | "Sent!" | Success message |
-| `button` | "Send" | Submit button text |
-
-**Example:**
-```
-[azure_email_form to="info@org.net" subject="Website Inquiry"]
-```
+The To address is bound into the form nonce so visitors cannot relay mail to an arbitrary address. Full attributes are in the [Shortcode Reference](Shortcode-Reference).
 
 ---
 

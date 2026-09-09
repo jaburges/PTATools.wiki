@@ -34,15 +34,14 @@ Sell items as WooCommerce **Auction** products with timed bidding, optional Buy 
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → Auction**
+**PTA Tools → Selling → Auction**
 
 ### Enable the Module
 
-1. Go to **Azure Plugin** (PTA Tools) dashboard
-2. Find the **Auction** module card
-3. Toggle to enable
-4. Click **Save Settings**
-5. Click **Configure** for the Auction dashboard (stats, link to products)
+1. Go to **PTA Tools → Dashboard**
+2. Enable **Auction** on the Selling card
+3. Save settings
+4. Open **PTA Tools → Selling → Auction** for stats, “display live”, and layout used by `[auction-display]`
 
 ### Creating an Auction Product
 
@@ -81,6 +80,6 @@ Sell items as WooCommerce **Auction** products with timed bidding, optional Buy 
 
 ## 📌 Notes
 
-- Auction products are sold and bid on via the standard WooCommerce single product page; no shortcodes
+- Auction products are sold and bid on via the standard WooCommerce single product page. Use `[auction-display]` for a public grid (coming-soon until **Display live** is on).
 - "You won" emails use `wp_mail` (or your plugin email module if you route transactional mail through it)
 - For Stripe, use **WooCommerce Stripe Gateway**; the plugin does not call the Stripe API directly

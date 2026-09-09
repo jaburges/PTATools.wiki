@@ -19,7 +19,9 @@ Embed Outlook calendars on your WordPress site using shortcodes. Supports shared
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → Calendar Embed**
+**PTA Tools → Calendar → Embed**
+
+Authenticate first on **Calendar → Config**. Sync (Outlook → `pta_event`) is a separate tab — see [Calendar Sync](Calendar-Sync-Module).
 
 ### Prerequisites
 - Azure App Registration with `Calendars.Read` permission
@@ -116,7 +118,7 @@ After authentication:
 
 ### From Plugin Settings
 
-1. Go to **Azure Plugin → Calendar Embed**
+1. Go to **PTA Tools → Calendar Embed**
 2. After authentication, calendars are listed
 3. Each calendar shows its ID
 4. Click to copy
@@ -219,7 +221,7 @@ Recommended settings:
 
 ### Clear Cache
 
-1. Go to **Azure Plugin → Calendar Embed**
+1. Go to **PTA Tools → Calendar Embed**
 2. Click **Clear Cache**
 3. Next request will fetch fresh data
 

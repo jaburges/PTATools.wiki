@@ -18,7 +18,7 @@ define('WP_DEBUG_DISPLAY', false);
 
 ### View Plugin Logs
 
-Go to **Azure Plugin → System Logs** to view:
+Go to **PTA Tools → System → Logs** to view:
 - Error messages
 - API responses
 - Sync results
@@ -41,14 +41,14 @@ Go to **Azure Plugin → System Logs** to view:
 **Symptoms:** No wizard on first install
 
 **Solutions:**
-1. Go to **Azure Plugin → System Logs → Danger Zone**
+1. Go to **PTA Tools → System → Logs → Danger Zone**
 2. Click **Reset Setup Wizard**
 3. Click the "Start Setup Wizard" link that appears
 
 ### Re-run Setup Wizard
 
 To test or re-configure initial settings:
-1. Go to **Azure Plugin → System Logs**
+1. Go to **PTA Tools → System → Logs**
 2. Scroll to **Danger Zone** section
 3. Click **Reset Setup Wizard**
 4. Navigate to the wizard from the main menu
@@ -58,7 +58,7 @@ To test or re-configure initial settings:
 **Symptoms:** Module stats not on WordPress dashboard
 
 **Solutions:**
-1. Verify modules are enabled in Azure Plugin settings
+1. Verify modules are enabled on **PTA Tools → Dashboard**
 2. Check user has `manage_options` capability (admin)
 3. Clear WordPress cache
 4. Check Screen Options on dashboard (top right)
@@ -217,7 +217,7 @@ To test or re-configure initial settings:
 **Symptoms:** Database errors in PTA module
 
 **Solutions:**
-1. Go to **Azure Plugin → PTA Roles**
+1. Go to **PTA Tools → PTA Roles**
 2. Click **Reimport Default Tables**
 3. Tables are created automatically
 
@@ -437,7 +437,7 @@ ini_set('max_execution_time', 300);
 ### Check Logs
 
 1. WordPress debug log: `/wp-content/debug.log`
-2. Plugin logs: **Azure Plugin → System Logs**
+2. Plugin logs: **PTA Tools → System → Logs**
 3. Browser console: F12 → Console tab
 
 ### Gather Information

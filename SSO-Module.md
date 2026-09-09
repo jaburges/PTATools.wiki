@@ -19,7 +19,9 @@ Enable Single Sign-On (SSO) for WordPress using Azure Active Directory. Users ca
 ## ⚙️ Configuration
 
 ### Location
-**Azure Plugin → SSO Settings**
+**PTA Tools → SSO**
+
+The board iOS app (private repo) sends an Entra **id_token**. The plugin accepts that token’s audience as well as the website SSO client.
 
 ### Prerequisites
 - Azure App Registration with `User.Read` permission
@@ -172,7 +174,7 @@ When enabled, ALL users must log in via Azure AD. This can lock you out if:
 ### "User not created"
 1. Enable "Auto Create Users"
 2. Check that `User.Read` permission is granted
-3. Review logs at Azure Plugin → System Logs
+3. Review logs at PTA Tools → System → Logs
 
 ### "Wrong role assigned"
 1. Check default role setting
@@ -190,7 +192,7 @@ When enabled, ALL users must log in via Azure AD. This can lock you out if:
 
 ### Manual Sync
 
-1. Go to **Azure Plugin → SSO**
+1. Go to **PTA Tools → SSO**
 2. Click **Sync Users Now**
 3. Review sync results
 

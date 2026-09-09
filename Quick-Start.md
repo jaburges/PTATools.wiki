@@ -26,7 +26,7 @@ Get Microsoft PTA up and running in 15 minutes! This guide covers the essentials
 
 ### Option A: Upload ZIP (Recommended)
 
-1. Download the latest release from [GitHub](https://github.com/jaburges/AzureSSO/releases)
+1. Download the latest release from [GitHub](https://github.com/jaburges/PTATools/releases)
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**
 3. Choose the ZIP file and click **Install Now**
 4. Click **Activate**
@@ -34,11 +34,11 @@ Get Microsoft PTA up and running in 15 minutes! This guide covers the essentials
 ### Option B: Manual Upload
 
 1. Extract the ZIP file
-2. Upload the `azure-plugin` folder to `/wp-content/plugins/`
+2. Upload the `Azure Plugin` folder to `/wp-content/plugins/` (folder name must match the `active_plugins` entry)
 3. Go to **Plugins** in WordPress admin
-4. Find "Microsoft PTA" and click **Activate**
+4. Find **PTA Tools** and click **Activate**
 
-✅ **Success:** You should see "Azure Plugin" in your admin menu.
+✅ **Success:** You should see **PTA Tools** in your admin menu. Walk every screen in [Admin screens](Admin-Screens).
 
 ---
 
@@ -148,7 +148,7 @@ On the Overview page, copy:
 
 ### Configure Plugin
 
-1. Go to **Azure Plugin** in WordPress admin
+1. Go to **PTA Tools → Dashboard** in WordPress admin
 2. Enter your Client ID, Client Secret, and Tenant ID
 3. Click **Test Connection** to verify
 4. Enable desired modules
@@ -167,6 +167,10 @@ Now that you have the basics working, explore more modules:
 | **Calendar Embed** | Display Outlook calendars | [Calendar Embed Guide](Calendar-Embed-Module) |
 | **Backup** | Automatic backups to Azure | [Backup Guide](Backup-Module) |
 | **PTA Roles** | Manage volunteers | [PTA Roles Guide](PTA-Roles-Module) |
+| **Selling** | Auction, classes, donations, reports, rules | [Selling](Selling-Module) |
+| **Membership** | Paid members + directory | [Membership](Membership-Module) |
+| **User Management** | Families, roles, header menu | [User Management](User-Management-Module) |
+| **Admin map** | Every PTA Tools screen | [Admin screens](Admin-Screens) |
 
 ### Module Comparison
 
@@ -180,6 +184,10 @@ Now that you have the basics working, explore more modules:
 | Back up to cloud | Backup |
 | Manage volunteer roles | PTA Roles |
 | Sell classes with events | Classes |
+| WAG / giving thermometer | Donations |
+| Paid member directory | Membership |
+| Header account menu / families | User Management |
+| Order CSV / product-ordered email | Selling Reports / Rules |
 
 ---
 
@@ -201,7 +209,7 @@ Now that you have the basics working, explore more modules:
 - Ensure no extra spaces in the credential fields
 
 ### Re-run Setup Wizard
-- Go to **Azure Plugin → System Logs**
+- Go to **PTA Tools → System → Logs**
 - Scroll to **Danger Zone**
 - Click **Reset Setup Wizard**
 - Navigate to Setup Wizard from the main menu

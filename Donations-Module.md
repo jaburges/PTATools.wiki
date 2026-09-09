@@ -1,17 +1,21 @@
 # Donations Module
 
-Accept donations at WooCommerce checkout and on any page via shortcode. Create fundraising campaigns with goals and progress tracking.
+Accept donations at WooCommerce checkout and on any page via shortcode. Create fundraising campaigns with goals and progress tracking. **Donation Items** (often branded **WAG**) maps suggested giving levels to WooCommerce product variations and can show a campaign thermometer.
 
 ---
 
 ## Overview
 
-The Donations module adds two donation mechanisms:
+The Donations module adds four public mechanisms:
 
-1. **Checkout Widget** — A donation panel appears before the "Place Order" button, offering round-up to the nearest dollar or quick-pick/custom amounts
-2. **Shortcode Form** — Place `[pta-donate]` on any page for a standalone donation form with campaign progress
+1. **Checkout Widget** — Round-up and/or quick-pick/custom amounts before Place Order
+2. **`[pta-donate]`** — Standalone form; can also offer gift-product buttons (for example donate a membership)
+3. **`[WAG]`** — Suggested giving levels (mapped variations) plus optional thermometer
+4. **`[Donation-progress]` / `[donations-list]`** — Standalone bar, or a public gift table with no names
 
-All donations are added as WooCommerce cart fees, recorded in the database, and linked to campaigns and orders.
+Purchases of mapped Donation Item products (including a Custom / typed amount on that parent product) count toward the WAG campaign even if the buyer never used `[WAG]`.
+
+All checkout-fee donations are recorded in `azure_donation_records` and linked to campaigns and orders.
 
 ---
 
@@ -24,9 +28,9 @@ All donations are added as WooCommerce cart fees, recorded in the database, and 
 
 ## Enable the Module
 
-1. Go to **PTA Tools > Main Settings**
-2. Under the **Selling** card, check **Donations**
-3. Navigate to **PTA Tools > Selling > Donations** tab
+1. Go to **PTA Tools → Dashboard**
+2. Under the **Selling** card, enable **Donations**
+3. Open **PTA Tools → Selling → Donations**
 
 ---
 
@@ -53,6 +57,22 @@ Create and manage campaigns from the Donations admin tab:
 | **Active** | Only active campaigns accept donations |
 
 Campaign progress (raised amount vs goal) is tracked automatically and displayed as a progress bar.
+
+### Gift products
+
+Optional buttons on `[pta-donate]` that add a real WooCommerce product (for example Individual or Staff membership) and skip Product Fields. Site admin is emailed on every gift-product donation. Uncheck the setting to hide the buttons without deleting the list.
+
+### Donation Items (WAG)
+
+1. Enable **Show suggested giving levels via `[WAG]`**.
+2. Optionally enable **Display progress bar** (sits inside the same `[WAG]` block).
+3. Choose the **Campaign** those purchases count toward.
+4. Set heading, section label, footer, background, and foreground colors.
+5. Map three rows: amount, display name, suffix, product, variation.
+
+The first button renders filled; the others are outline. Turn Donation Items off to hide `[WAG]` without deleting mappings. Mapped product sales still increment the campaign.
+
+Use `[Donation-progress campaign="WAG"]` only if the thermometer must live on a different page.
 
 ---
 
@@ -117,6 +137,26 @@ Place on any page to show a standalone donation form.
 
 > **Note:** Amount buttons use explicit colors so they display correctly on all themes, including those that override default button styles.
 
+### `[WAG]` / `[wag]`
+
+No attributes. Copy and colors come from the Donation Items settings above. Returns nothing when Donation Items is disabled.
+
+### `[Donation-progress]` / `[donation-progress]`
+
+```
+[Donation-progress campaign="WAG"]
+```
+
+`campaign` defaults to `WAG` (the Donation Items campaign). You can also pass a numeric campaign ID or name.
+
+### `[donations-list]`
+
+```
+[donations-list limit="25"]
+```
+
+Date, donor role (Parent / Staff / Guest), product or amount. Never names or emails.
+
 ---
 
 ## How It Works
@@ -170,6 +210,8 @@ Tables are created automatically via `dbDelta()` on plugin activation or upgrade
 
 ## Related
 
-- **[Shortcode Reference](Shortcode-Reference)** — All shortcodes
-- **[Product Fields Module](Product-Fields-Module)** — Custom checkout fields
-- **[Auction Module](Auction-Module)** — Auction products
+- **[Admin screens](Admin-Screens)** — Selling → Donations
+- **[Selling](Selling-Module)** — Reports of donation orders
+- **[Shortcode Reference](Shortcode-Reference)**
+- **[Product Fields Module](Product-Fields-Module)**
+- **[Membership Module](Membership-Module)** — gift membership products

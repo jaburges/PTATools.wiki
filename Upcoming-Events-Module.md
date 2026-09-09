@@ -59,7 +59,15 @@ Example:
 [up-next exclude-categories="Art" columns="2" coming-up-days="45"]
 ```
 
-Newsletter editors using AcyMailing can insert the same output via the `{upcoming-events}` dynamic tag (when AcyMailing is installed).
+Newsletter editors using AcyMailing can insert the same output via the `{upcoming-events}` dynamic tag (when AcyMailing is installed). Named visual themes live on this same admin tab.
+
+### `[nl-now-next]`
+
+Compact this-week / next-week block for newsletter HTML. See [Shortcode Reference](Shortcode-Reference).
+
+### `[ptsa-meetings]`
+
+Board meeting list (attachments, location, join link). Filter with `upcoming="true"` on a public meetings page.
 
 ---
 

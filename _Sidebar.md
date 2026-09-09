@@ -7,6 +7,7 @@
 - [Quick Start](Quick-Start)
 - [Installation](Installation)
 - [Azure App Registration](Azure-App-Registration)
+- [Admin screens](Admin-Screens)
 
 ## Modules
 - [SSO Authentication](SSO-Module)
@@ -18,6 +19,9 @@
 - [Email via Graph](Email-Module)
 - [Newsletter](Newsletter-Module)
 - [PTA Roles](PTA-Roles-Module)
+- [Membership](Membership-Module)
+- [User Management](User-Management-Module)
+- [Selling](Selling-Module)
 - [Classes (WooCommerce)](Classes-Module)
 - [Event Tickets (WIP)](Event-Tickets-Module)
 - [Auction](Auction-Module)

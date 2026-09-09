@@ -94,12 +94,12 @@ wp-content/plugins/azure-plugin/
 After activation, verify the installation:
 
 ### 1. Check Admin Menu
-- You should see **Azure Plugin** in the WordPress admin menu
+- You should see **PTA Tools** in the WordPress admin menu
 - Clicking it should show the main dashboard
 
 ### 2. Check for Errors
 - Look at the top of admin pages for any PHP notices
-- Go to **Azure Plugin → System Logs** for error logs
+- Go to **PTA Tools → System → Logs** for error logs
 
 ### 3. Verify Files
 Check that key files exist:
@@ -159,7 +159,7 @@ Before configuring the plugin, you need an Azure App Registration:
 
 ### 2. Enter Credentials
 
-1. Go to **Azure Plugin** in admin
+1. Go to **PTA Tools → Dashboard** in admin
 2. Scroll to **Common Credentials**
 3. Enter:
    - Client ID
