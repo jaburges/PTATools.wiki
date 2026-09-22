@@ -13,7 +13,7 @@ Track paid PTA memberships for the school year and show a public parent director
 ## Admin screen
 
 1. Open **PTA Tools → Membership**.
-2. Review family vs individual counts for the current year.
+2. Review family vs individual counts for the current year. **Students** is the sum of class sizes from **System → Classes**.
 3. Browse the member list.
 4. **Export CSV** when you need a spreadsheet for the board or state PTA.
 

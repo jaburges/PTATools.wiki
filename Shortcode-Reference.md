@@ -171,6 +171,8 @@ Displays upcoming native `pta_event` posts.
 | `link-titles` | "true" | Clickable titles |
 | `show-empty` | "true" | Show empty weeks |
 | `show-join-meeting` | "true" | Teams / join links when present |
+| `show-location` | "false" | Top right: join link when online, otherwise the location |
+| `include-volunteer-spaces` | "false" | Spots filled / needed when a volunteer sheet is attached |
 | `show-coming-up` | "true" | Extra “Coming up” window after next week |
 | `coming-up-days` | "30" | Days in that window |
 | `coming-up-title` | "Coming up" | Heading for that window |

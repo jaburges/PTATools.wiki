@@ -25,6 +25,7 @@ Send WordPress emails through Microsoft Graph API for reliable delivery and bett
 | **Email Logs** | Search sent mail, status, errors |
 | **Sending** | Per-service routing (which WordPress mail goes through Graph, ACS, Mailgun, …) |
 | **Settings** | Module toggle, From name/address, credentials, queue display |
+| **Messages** | Wording for the plugin's own mail: volunteer confirmation and reminder, membership account, parent welcome and activation, Office 365 welcome, backup notification |
 
 ### Prerequisites
 - Azure App Registration with `Mail.Send` permission (delegated or application)

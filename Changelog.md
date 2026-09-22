@@ -1,8 +1,34 @@
 # Changelog
 
-Same notes as the GitHub release **[v3.147.103](https://github.com/jaburges/PTATools/releases/tag/v3.147.103)**.
+Same notes as the GitHub release **[v3.147.107](https://github.com/jaburges/PTATools/releases/tag/v3.147.107)**.
 
-Changes since the wiki update on 9 September 2026 (admin screens documented at v3.147.79). This is the version running on the live site.
+Changes since v3.147.103. This is the version running on the live site.
+
+## Upcoming events
+
+- `[up-next show-location="true"]` puts a join link at the top right of an online event. An in-person event shows its location there when it has one. Existing shortcodes stay as they were until you add the attribute.
+- `[up-next include-volunteer-spaces="true"]` shows spots filled out of spots needed, such as 1/2, next to the title when that event has a volunteer signup. Red when nobody has signed up, yellow while spots remain, green when the signup is full.
+
+## Volunteer sign-up
+
+- The top of Volunteer Sign Up is a list of reminders. **Add reminder** appends another lead, such as 2 days and then 2 hours. One hourly sweep sends each reminder once, when the shift enters that window. A person who already received the old single reminder is not sent that same one again.
+- Confirmation and reminder wording is edited under **Emails → Messages**. The reminder subject defaults to `{site_name} volunteering reminder`.
+
+## Emails and site wording
+
+- **Emails → Messages** holds the mail the plugin writes itself: volunteer confirmation and reminder, membership account, parent welcome, parent activation, Office 365 welcome, and backup notification. WooCommerce order mail stays in its own editors.
+- Shipped copy uses the site name and settings. The default donation receipt no longer names one PTA or its EIN. A receipt paragraph already saved on the site is left as it was.
+
+## Membership and classes
+
+- The membership dashboard **Students** count is the sum of class sizes.
+- Class sizes are edited under **System → Classes**.
+
+---
+
+## v3.147.103
+
+Same notes as **[v3.147.103](https://github.com/jaburges/PTATools/releases/tag/v3.147.103)**. Changes since the wiki update on 9 September 2026.
 
 ## Calendar
 

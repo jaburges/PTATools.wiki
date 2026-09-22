@@ -64,6 +64,8 @@ This week is Sunday–Saturday. Hide one mapped calendar with its display name:
 | `show-time` | `true` | Show times |
 | `link-titles` | `true` | Link to single event |
 | `show-join-meeting` | `true` | Show online meeting join when present |
+| `show-location` | `false` | Top right: join link when online, otherwise the location |
+| `include-volunteer-spaces` | `false` | Spots filled out of spots needed, such as 1/2 |
 
 Example:
 

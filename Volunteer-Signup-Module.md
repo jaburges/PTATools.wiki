@@ -78,7 +78,7 @@ Azure AD users who can open PTA Tools can create, edit, and delete sheets. The A
 ## Emails
 
 - **Confirmation** — sent on sign-up. It names the event, the shift date, and the activity’s Pacific start and end time, and includes **Access Event Page** so the volunteer can open the event and withdraw. A calendar invite is attached.
-- **Reminder** — subject `Wilder PTSA volunteering reminder`, about two hours before the shift. One hourly job, `azure_volunteer_send_reminders`, sends every reminder that is due. There is not a separate cron event per volunteer. The Container Apps cron driver hits `wp-cron.php` hourly, so the email lands on the run that first sees the shift inside the next three hours.
+- **Reminder** — a list at the top of the volunteer page, such as 2 days and then 2 hours before the shift. Subject defaults to `{site_name} volunteering reminder`. One hourly job, `azure_volunteer_send_reminders`, sends each reminder once, when the shift enters that window. There is not a separate cron event per volunteer. Edit the confirmation and reminder wording under **Emails → Messages**.
 
 ---
 
@@ -88,7 +88,7 @@ Azure AD users who can open PTA Tools can create, edit, and delete sheets. The A
 |-------|---------|
 | `wp_azure_volunteer_sheets` | Sheets (`pta_event_id`, date, location, status) |
 | `wp_azure_volunteer_activities` | Activities / spots |
-| `wp_azure_volunteer_signups` | User sign-ups + reminder flag |
+| `wp_azure_volunteer_signups` | User sign-ups, plus which reminder leads have already been sent |
 
 Created via `dbDelta()` on activate/upgrade. Unique key prevents duplicate activity/user pairs.
 
@@ -109,7 +109,7 @@ Created via `dbDelta()` on activate/upgrade. Unique key prevents duplicate activ
 
 - Check **PTA Tools → System → Schedules** for `azure_volunteer_send_reminders` (hourly)
 - Confirm the activity has a start time on that event’s date
-- A shift more than three hours away waits for a later run
+- A shift farther out than the longest reminder waits for a later run
 
 ---
 

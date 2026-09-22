@@ -95,6 +95,7 @@ Day-to-day: Config once, then Embed + Sync. Volunteer sheets belong with the eve
 | **Email Logs** | Search sent mail, status, errors. |
 | **Sending** | Per-service routing table (which WordPress mail goes through Graph, ACS, Mailgun, etc.). |
 | **Settings** | Module toggle, From name/address, credentials, queue display. |
+| **Messages** | Edit the plugin's own emails (volunteer, account, backup). WooCommerce order mail stays in its own editors. |
 
 ---
 
@@ -130,7 +131,7 @@ Front end: `[pta_newsletter_signup]` for subscribe; `[newsletter-archive]` for a
 
 **PTA Tools → Membership** (Finance role, shop manager, or administrator)
 
-- See paid family / individual counts for the current year.
+- See paid family / individual counts for the current year. **Students** is the class-size total from System → Classes.
 - Export CSV.
 - Front end directory: `[parent-directory]`.
 
@@ -189,6 +190,7 @@ Connect a drive, browse, repair missing media. Sync/repair is not fully proven e
 |-----|-----------|
 | **Logs** | Plugin log stream; Danger Zone (wizard reset). |
 | **Schedules** | Cron jobs (calendar sync, newsletter queue, backups). |
+| **Classes** | Class sizes used by the membership Students count and class competitions. |
 | **Critical** | Hardening / incident notices. |
 | **Menu** | Hide or rename PTA Tools submenu items per role. |
 

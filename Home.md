@@ -6,9 +6,9 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 
 **How to use the admin UI:** start at [Admin screens](Admin-Screens) — every PTA Tools menu item and tab, in order.
 
-## Module status (as of v3.147.103)
+## Module status (as of v3.147.107)
 
-Changelog since the 9 September 2026 wiki update: [v3.147.103 release notes](https://github.com/jaburges/PTATools/releases/tag/v3.147.103) and [Changelog](Changelog).
+Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburges/PTATools/releases/tag/v3.147.107) and [Changelog](Changelog).
 
 | Module | Status | Notes |
 |--------|--------|-------|
@@ -43,7 +43,7 @@ Changelog since the 9 September 2026 wiki update: [v3.147.103 release notes](htt
 - **[Installation](Installation)** — Detailed installation guide
 - **[Azure App Registration](Azure-App-Registration)** — Setting up your Azure app
 - **[Admin screens](Admin-Screens)** — Every PTA Tools menu and tab
-- **[Changelog](Changelog)** — Since 9 September 2026 ([release v3.147.103](https://github.com/jaburges/PTATools/releases/tag/v3.147.103))
+- **[Changelog](Changelog)** — Since v3.147.103 ([release v3.147.107](https://github.com/jaburges/PTATools/releases/tag/v3.147.107))
 
 ### Module Guides
 - **[SSO Authentication](SSO-Module)**
@@ -95,7 +95,7 @@ Changelog since the 9 September 2026 wiki update: [v3.147.103 release notes](htt
 | **Product Fields** | Custom checkout fields with children profiles |
 | **Donations / WAG** | Round-up, gift products, suggested giving levels, campaign thermometer |
 | **Order reports & rules** | Saved CSVs; “product ordered → email staff” |
-| **Volunteer Sign Up** | Sign-up sheets linked to `pta_event`, with a two-hour reminder |
+| **Volunteer Sign Up** | Sign-up sheets linked to `pta_event`, with a list of reminders |
 | **Media Integration** | *(partial)* OneDrive/SharePoint media storage |
 
 ### Events without The Events Calendar
@@ -133,7 +133,7 @@ Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ## Quick Links
 
-- **[Changelog (v3.147.103)](https://github.com/jaburges/PTATools/releases/tag/v3.147.103)** — changes since 9 September 2026
+- **[Changelog (v3.147.107)](https://github.com/jaburges/PTATools/releases/tag/v3.147.107)** — changes since v3.147.103
 - **[GitHub Repository](https://github.com/jaburges/PTATools)** — WordPress plugin source and issues
 - **[Admin screens](Admin-Screens)** — how to use each PTA Tools page
 - **[Quick Start Guide](Quick-Start)**
