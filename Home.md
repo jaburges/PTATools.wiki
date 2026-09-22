@@ -6,7 +6,9 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 
 **How to use the admin UI:** start at [Admin screens](Admin-Screens) — every PTA Tools menu item and tab, in order.
 
-## Module status (as of v3.147.79)
+## Module status (as of v3.147.103)
+
+Changelog since the 9 September 2026 wiki update: [v3.147.103 release notes](https://github.com/jaburges/PTATools/releases/tag/v3.147.103) and [Changelog](Changelog).
 
 | Module | Status | Notes |
 |--------|--------|-------|
@@ -26,7 +28,7 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 | Donations | Stable | Round-up, campaigns, gift products, `[pta-donate]`, **WAG** thermometer |
 | Selling Reports | Stable | Saved WooCommerce order report layouts + CSV |
 | Selling Rules | Stable | Product ordered → designed email |
-| Volunteer Sign Up | Stable | Sheets linked to `pta_event` |
+| Volunteer Sign Up | Stable | Sheets linked to `pta_event`, including a recurring series per Outlook event |
 | **Event Tickets** | **WIP** | Seating / QR / Wallet / check-in code exists; not production-ready |
 | **OneDrive Media** | **Partial** | Implemented; sync/repair **not fully tested** end-to-end |
 | **TEC Migrator** | Tooling | One-shot ops script to leave The Events Calendar — see [TEC Migrator](TEC-Migrator) |
@@ -41,6 +43,7 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 - **[Installation](Installation)** — Detailed installation guide
 - **[Azure App Registration](Azure-App-Registration)** — Setting up your Azure app
 - **[Admin screens](Admin-Screens)** — Every PTA Tools menu and tab
+- **[Changelog](Changelog)** — Since 9 September 2026 ([release v3.147.103](https://github.com/jaburges/PTATools/releases/tag/v3.147.103))
 
 ### Module Guides
 - **[SSO Authentication](SSO-Module)**
@@ -92,7 +95,7 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 | **Product Fields** | Custom checkout fields with children profiles |
 | **Donations / WAG** | Round-up, gift products, suggested giving levels, campaign thermometer |
 | **Order reports & rules** | Saved CSVs; “product ordered → email staff” |
-| **Volunteer Sign Up** | Sign-up sheets linked to `pta_event` |
+| **Volunteer Sign Up** | Sign-up sheets linked to `pta_event`, with a two-hour reminder |
 | **Media Integration** | *(partial)* OneDrive/SharePoint media storage |
 
 ### Events without The Events Calendar
@@ -130,6 +133,7 @@ Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ## Quick Links
 
+- **[Changelog (v3.147.103)](https://github.com/jaburges/PTATools/releases/tag/v3.147.103)** — changes since 9 September 2026
 - **[GitHub Repository](https://github.com/jaburges/PTATools)** — WordPress plugin source and issues
 - **[Admin screens](Admin-Screens)** — how to use each PTA Tools page
 - **[Quick Start Guide](Quick-Start)**
@@ -139,7 +143,7 @@ Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ## Plugin Version
 
-**Current Version:** 3.147.79  
+**Current Version:** 3.147.103  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
 **Requires WooCommerce:** Classes, Auction, Product Fields, Donations, Membership counts, Selling Reports/Rules (and Event Tickets when enabled)  

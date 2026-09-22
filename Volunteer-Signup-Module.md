@@ -12,8 +12,9 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 | **Event link** | Optional link to a `pta_event` to auto-populate date/venue |
 | **Activities / Roles** | Names, descriptions, spot counts |
 | **Frontend Sign-Up** | Login required; guests see login prompt |
-| **Confirmation Email** | Sent after sign-up |
-| **Reminder Email** | ~1 day before event via daily cron |
+| **Recurring series** | One template copied onto every date in an Outlook series |
+| **Confirmation Email** | Event name, shift date, activity time, and a link to the event page |
+| **Reminder Email** | About two hours before the shift, from one hourly sweep |
 | **Shortcode** | `[volunteer_signup id="X"]` |
 | **Withdraw** | Users can remove themselves |
 
@@ -48,6 +49,16 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 3. Add **Activities / Roles**
 4. **Save Sheet**
 
+### Recurring series
+
+1. **Recurring Sign-Up Sheet**
+2. Pick any event in the Outlook series. The sheet is copied onto every matching date, including dates synced later.
+3. Each date keeps its own signups. Edit that date’s sheet to change one occurrence. Edit the template to change the series.
+4. On **Calendar → Volunteer**, a series is one collapsed row. Expand it to see each date. One-off sheets stay as their own rows.
+5. Trashing or cancelling the Outlook event removes that date’s sheet.
+
+Azure AD users who can open PTA Tools can create, edit, and delete sheets. The Azure AD User role includes `manage_options`.
+
 ### Embedding
 
 ```
@@ -66,8 +77,8 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 
 ## Emails
 
-- **Confirmation** — immediately on save
-- **Reminder** — daily job `azure_volunteer_send_reminders` for events in the next ~24 hours
+- **Confirmation** — sent on sign-up. It names the event, the shift date, and the activity’s Pacific start and end time, and includes **Access Event Page** so the volunteer can open the event and withdraw. A calendar invite is attached.
+- **Reminder** — subject `Wilder PTSA volunteering reminder`, about two hours before the shift. One hourly job, `azure_volunteer_send_reminders`, sends every reminder that is due. There is not a separate cron event per volunteer. The Container Apps cron driver hits `wp-cron.php` hourly, so the email lands on the run that first sees the shift inside the next three hours.
 
 ---
 
@@ -96,8 +107,9 @@ Created via `dbDelta()` on activate/upgrade. Unique key prevents duplicate activ
 
 ### Reminder Emails Not Sending
 
-- Check **PTA Tools → System → Schedules** for `azure_volunteer_send_reminders`
-- Confirm event dates on sheets
+- Check **PTA Tools → System → Schedules** for `azure_volunteer_send_reminders` (hourly)
+- Confirm the activity has a start time on that event’s date
+- A shift more than three hours away waits for a later run
 
 ---
 

@@ -10,7 +10,8 @@ Display upcoming events from PTA Tools’ native **`pta_event`** posts with the 
 |---------|-------------|
 | Native events | Reads `pta_event` posts |
 | Shortcode | `[up-next]` with layout / filter options |
-| Categories | Uses `pta_event_category` for excludes |
+| Categories | Uses `pta_event_category` and calendar display names for excludes |
+| Week | Sunday–Saturday by default |
 | Cache aware | Purges page cache when events change (recent builds) |
 | De-duplication | By Outlook event ID / post identity |
 
@@ -40,6 +41,15 @@ Provides shortcode docs, live preview, and category reference for `pta_event_cat
 [up-next]
 ```
 
+This week is Sunday–Saturday. Hide one mapped calendar with its display name:
+
+```
+[up-next exclude-calendars="Staff"]
+[nl-now-next exclude-calendars="Math Adventures" enable_links="false"]
+```
+
+`exclude-calendars` matches the mapping’s calendar name, the PTA category, or the mapping id. The shared Outlook title "Calendar" is ignored when more than one mapping has that title. `week-start="monday"` keeps a Monday week.
+
 ### Common attributes
 
 | Attribute | Example | Description |
@@ -49,6 +59,8 @@ Provides shortcode docs, live preview, and category reference for `pta_event_cat
 | `next-week` | `true` | Include next week |
 | `coming-up-days` | `30` | Horizon in days |
 | `exclude-categories` | `Art` | Comma-separated `pta_event_category` names |
+| `exclude-calendars` | `Staff` | Calendar display name, category, or mapping id |
+| `week-start` | `sunday` | `sunday` or `monday` |
 | `show-time` | `true` | Show times |
 | `link-titles` | `true` | Link to single event |
 | `show-join-meeting` | `true` | Show online meeting join when present |

@@ -65,11 +65,13 @@ After authentication:
 [azure_calendar email="calendar@org.net" id="CALENDAR_ID"]
 ```
 
+When `id` is set, the month view, the event list, and the subscribe feed include only that Outlook calendar. Events from other mailboxes stay off the embed. Leave `id` empty to show every published `pta_event`.
+
 **Attributes:**
 | Attribute | Default | Description |
 |-----------|---------|-------------|
 | `email` | (required) | Shared mailbox email |
-| `id` | (required) | Calendar ID from settings |
+| `id` | empty | Outlook calendar id. When set, only that calendar is shown |
 | `view` | "month" | month, week, day, list |
 | `height` | "600px" | Calendar height |
 | `width` | "100%" | Calendar width |

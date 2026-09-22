@@ -48,6 +48,7 @@ Related tabs:
 1. Click **Fetch Available Calendars** (or add mapping after calendars load)
 2. For each Outlook calendar:
    - Select the Outlook calendar
+   - Set **Calendar name**. Outlook often titles every mailbox calendar "Calendar", so this label is what Now and Next and `exclude-calendars` should use
    - Pick an existing **`pta_event_category`** or type a new category name
    - Enable **Sync** for that row if it should run on Sync Now / cron
 3. Save the mapping
@@ -55,6 +56,7 @@ Related tabs:
 | Setting | Description |
 |---------|-------------|
 | **Outlook Calendar** | Source calendar from M365 |
+| **Calendar name** | Label you choose. Falls back to the PTA category, then the mailbox, then Outlook’s title |
 | **Category** | Target `pta_event_category` term |
 | **Sync enabled** | Included in Sync Now / scheduled runs |
 

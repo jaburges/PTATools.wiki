@@ -14,6 +14,7 @@ Create, design, and send beautiful email newsletters to your WordPress users and
 | **Analytics Dashboard** | Track opens, clicks, bounces, and more |
 | **Webhook Integration** | Real-time delivery tracking via webhooks |
 | **Template Library** | Pre-built and custom templates |
+| **Now and Next** | `[nl-now-next]` block; weeks start Sunday; `exclude-calendars` hides a mapped calendar |
 
 ---
 

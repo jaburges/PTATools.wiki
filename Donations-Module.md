@@ -12,6 +12,8 @@ The Donations module adds four public mechanisms:
 2. **`[pta-donate]`** — Standalone form; can also offer gift-product buttons (for example donate a membership)
 3. **`[WAG]`** — Suggested giving levels (mapped variations) plus optional thermometer
 4. **`[Donation-progress]` / `[donations-list]`** — Standalone bar, or a public gift table with no names
+5. **`[class-competition]`** — Class race board scored from donation order lines
+6. **Tax receipt** — My Account download for orders that contain a configured donation product
 
 Purchases of mapped Donation Item products (including a Custom / typed amount on that parent product) count toward the WAG campaign even if the buyer never used `[WAG]`.
 
@@ -207,6 +209,19 @@ Tables are created automatically via `dbDelta()` on plugin activation or upgrade
 - Verify the `azure_donation_records` table exists
 
 ---
+
+## Tax receipts
+
+Orders that contain a product in the receipt categories (or a donation fee, when fees are included) show a **Receipt** action on My Account. The download is a PDF with the 501(c)(3) text from **Selling → Donations**. Membership and class products are not given that wording.
+
+## Class competitions
+
+`[class-competition]` renders a class race. Each lane is a class. The score counts participating kids from Child Info on donation order lines. `enable_link` must be an http(s) URL if the whole board should be a link.
+
+```
+[class-competition]
+[class-competition id="12" enable_link="https://wilderptsa.net/giving/"]
+```
 
 ## Related
 

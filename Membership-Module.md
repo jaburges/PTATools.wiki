@@ -25,13 +25,15 @@ Membership is driven by WooCommerce membership products / orders — it is not a
 
 ### `[parent-directory]` (alias `[Parent-directory]`)
 
-Public or members-only directory of paid parent accounts (depending on how you place the page).
+Directory of parents who opted in. Viewing the page requires a logged-in account with a paid Family, Individual, or Staff membership for the current school year. Who is listed does not change: a parent can appear without being a member if their opt-in is set. Administrators can open the page without a membership.
 
 ```
 [parent-directory]
 ```
 
 Put it on a page such as `/membership/` or `/directory/`.
+
+Membership checkout creates the parent account before payment. Email and password are required before Apple Pay, Google Pay, or Amazon Pay.
 
 ---
 

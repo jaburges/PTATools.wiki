@@ -31,6 +31,7 @@
 - [OneDrive Media (partial)](OneDrive-Module)
 
 ## Reference
+- [Changelog](Changelog)
 - [Shortcode Reference](Shortcode-Reference)
 - [Advanced Configuration](Advanced-Configuration)
 - [Troubleshooting](Troubleshooting)

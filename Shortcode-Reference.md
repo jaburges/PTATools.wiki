@@ -27,8 +27,9 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[WAG]` / `[wag]` | Donations | Suggested giving levels + optional thermometer |
 | `[Donation-progress]` / `[donation-progress]` | Donations | Standalone campaign thermometer |
 | `[donations-list]` | Donations | Public gift table (no names or emails) |
+| `[class-competition]` | Donations | Class race scored from donation orders |
 | `[volunteer_signup id="X"]` | Volunteer Sign Up | Event volunteer sign-up sheet |
-| `[parent-directory]` | Membership | Paid parent directory (login required) |
+| `[parent-directory]` | Membership | Parent directory; viewers need a current paid membership |
 | `[pta_newsletter_signup]` | Newsletter | Public subscribe form |
 | `[newsletter-archive]` | Newsletter | List of published newsletter pages |
 | `[nl-now-next]` | Upcoming Events | Compact this-week / next-week block for emails |
@@ -164,7 +165,8 @@ Displays upcoming native `pta_event` posts.
 | `next-week` | "true" | Show next week |
 | `columns` | "1" | Layout columns (1-3) |
 | `exclude-categories` | "" | Categories to hide |
-| `week-start` | "monday" | monday or sunday |
+| `exclude-calendars` | "" | Calendar display name, PTA category, or mapping id |
+| `week-start` | "sunday" | sunday or monday |
 | `show-time` | "true" | Show event times |
 | `link-titles` | "true" | Clickable titles |
 | `show-empty` | "true" | Show empty weeks |
@@ -187,8 +189,9 @@ Compact this-week / next-week list for newsletter HTML (few events, optional lin
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `week-start` | "monday" | monday or sunday |
+| `week-start` | "sunday" | sunday or monday |
 | `exclude-categories` | "" | Categories to hide |
+| `exclude-calendars` | "" | Calendar display name, PTA category, or mapping id |
 | `limit` | 6 | Max events per week (1–8) |
 | `enable_links` | "false" | Link titles to the event |
 
@@ -430,6 +433,20 @@ Standalone thermometer for a campaign. Use when the bar should live on a differe
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `campaign` | `WAG` | Campaign name, or numeric ID. `WAG` follows the Donation Items campaign dropdown. |
+
+### `[class-competition]`
+
+Class race. Lanes are classes. Scores come from donation order lines and Child Info.
+
+```
+[class-competition]
+[class-competition id="12" enable_link="https://example.org/giving/"]
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `id` | first competition | Competition id |
+| `enable_link` | "" | http(s) URL wrapping the board |
 
 ### `[donations-list]`
 
