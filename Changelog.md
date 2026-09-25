@@ -1,5 +1,39 @@
 # Changelog
 
+Same notes as the GitHub release **[v3.147.116](https://github.com/jaburges/PTATools/releases/tag/v3.147.116)**.
+
+Changes since v3.147.107. This is the version running on the live site.
+
+## Home Screen push notifications
+
+- **PTA Tools → Home Screen** is a new module. Turn it on from the main PTA Tools screen or from the Home Screen screen itself. Volunteer, Newsletter, Classes, Product Fields, Donations, and Auction can also be switched on from their own screens.
+- **Show Pinning instructions** shows a small popup on phones that explains how to add the site to the home screen. Closing it keeps it closed. The popup stays hidden when the site is already opened from that icon.
+- Notifications are a separate list. Each one has a title, message, optional link, and a send time. The audience is everyone who allowed notifications, parents of a grade, or parents of a teacher. A parent matches when any of their children match, and a mixed class such as 4/5 overlaps a child stored as 4 or as 5. A phone that was pinned while signed out is included only in an everyone notice.
+- Delivery is Web Push, so the notice is written into the phone’s notification list. iPhone uses Apple’s web push service after the site is opened from the home-screen icon (iOS 16.4 or later). Android Chrome uses Google. No APNs certificate is required. See [Home Screen](Home-Screen-Module).
+- **Send now** goes out while you are still on the admin page. A scheduled notice leaves on the next hourly site cron after the time you picked.
+
+## Volunteer sign-up
+
+- The account menu item is **Signups**, under Orders. Each opening is one row: name, date, time, colored slots, and a checkbox. Checked rows get a floating Sign up button. The activity name links to the event.
+- Volunteer confirmation and reminder emails use the same HTML card as the other account emails, with a **Subscribe** button for that person’s calendar feed. The .ics file is no longer attached.
+
+## Membership and the board
+
+- A paid membership can list extra emails on the order, so a second account for the same person (such as a board address) is credited without buying membership again.
+- The roles directory accepts `show-PTSA-memberships="false"` to hide the member pill on that view.
+
+## Header
+
+- Facebook and Instagram icons sit to the left of the cart.
+
+## Classes
+
+- **System → Classes** is the teacher list, including each class’s grade and size.
+
+---
+
+## v3.147.107
+
 Same notes as the GitHub release **[v3.147.107](https://github.com/jaburges/PTATools/releases/tag/v3.147.107)**.
 
 Changes since v3.147.103. This is the version running on the live site.

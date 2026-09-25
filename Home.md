@@ -43,7 +43,7 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 - **[Installation](Installation)** — Detailed installation guide
 - **[Azure App Registration](Azure-App-Registration)** — Setting up your Azure app
 - **[Admin screens](Admin-Screens)** — Every PTA Tools menu and tab
-- **[Changelog](Changelog)** — Since v3.147.103 ([release v3.147.107](https://github.com/jaburges/PTATools/releases/tag/v3.147.107))
+- **[Changelog](Changelog)** — Since v3.147.107 ([release v3.147.116](https://github.com/jaburges/PTATools/releases/tag/v3.147.116))
 
 ### Module Guides
 - **[SSO Authentication](SSO-Module)**
@@ -64,6 +64,7 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 - **[Product Fields](Product-Fields-Module)**
 - **[Donations](Donations-Module)** — including WAG / Donation Items
 - **[Volunteer Sign Up](Volunteer-Signup-Module)**
+- **[Home Screen](Home-Screen-Module)** — pin instructions and phone notifications
 - **[OneDrive Media](OneDrive-Module)** *(not fully tested)*
 
 ### Advanced Topics

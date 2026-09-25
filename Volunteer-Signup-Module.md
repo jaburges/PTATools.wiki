@@ -13,7 +13,8 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 | **Activities / Roles** | Names, descriptions, spot counts |
 | **Frontend Sign-Up** | Login required; guests see login prompt |
 | **Recurring series** | One template copied onto every date in an Outlook series |
-| **Confirmation Email** | Event name, shift date, activity time, and a link to the event page |
+| **My Account** | **Signups**, under Orders. One row per opening, with a checkbox for signing up to several at once |
+| **Confirmation Email** | HTML card with the event, shift time, a link to the event, and a Subscribe button for that person's calendar feed |
 | **Reminder Email** | About two hours before the shift, from one hourly sweep |
 | **Shortcode** | `[volunteer_signup id="X"]` |
 | **Withdraw** | Users can remove themselves |
