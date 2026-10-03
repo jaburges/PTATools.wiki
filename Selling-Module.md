@@ -13,9 +13,8 @@ Enable Auction, Classes, Product Fields, and Donations from **PTA Tools → Dash
 | **Auction** | Auction products, bids, Buy It Now, winner emails. See [Auction](Auction-Module). |
 | **Classes** | Class products and `pta_event` sessions. See [Classes](Classes-Module). |
 | **Product Fields** | Checkout fields and children profiles by category. See [Product Fields](Product-Fields-Module). |
-| **Donations** | Campaigns, checkout round-up, gift products, **Donation Items / WAG**. See [Donations](Donations-Module). |
+| **Donations** | Campaigns, checkout round-up, gift products, **Donation Items** (giving levels). See [Donations](Donations-Module). |
 | **Reports** | Build, save, and export order CSVs (includes Product Fields). |
-| **Rules** | When product X is ordered → send a designed email. |
 
 Old bookmarks for Parent Tools / children import / field consolidate now redirect to **PTA Tools → User Management**.
 
@@ -40,12 +39,12 @@ Typical uses: class rosters, auction pickup lists, donation line items, membersh
 
 ## Rules
 
-**PTA Tools → Selling → Rules**
+**PTA Tools → System → Rules**
 
 Automations for “someone just bought this product.” Example: a celebration book purchase emails the librarian.
 
 1. **Name** the rule (for you, not the customer).
-2. **Trigger** — product ordered (the default).
+2. **Trigger** — product ordered (the default), or **Form submitted** for a [form](Forms-Module), optionally only when a field equals a value.
 3. **Product** — which WooCommerce product fires it.
 4. **To** — one or more staff addresses.
 5. Save, then open **Edit email** to design the message (subject + HTML body) on the hidden Rule email screen.
@@ -63,7 +62,7 @@ Shop pages are normal WooCommerce products. Extra shortcodes:
 |-----------|--------|
 | `[auction-display]` | Grid of live auction items (coming-soon message until you flip “display live”) |
 | `[class_schedule]` / `[class_pricing]` | Class details |
-| `[pta-donate]` / `[WAG]` / `[Donation-progress]` / `[donations-list]` | Donations |
+| `[pta-donate]` / `[giving-levels]` / `[Donation-progress]` / `[donations-list]` | Donations |
 
 ---
 

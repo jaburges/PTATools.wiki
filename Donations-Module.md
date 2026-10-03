@@ -1,21 +1,21 @@
 # Donations Module
 
-Accept donations at WooCommerce checkout and on any page via shortcode. Create fundraising campaigns with goals and progress tracking. **Donation Items** (often branded **WAG**) maps suggested giving levels to WooCommerce product variations and can show a campaign thermometer.
+Accept donations at WooCommerce checkout and on any page via shortcode. Create fundraising campaigns with goals and progress tracking. **Donation Items** maps suggested giving levels to WooCommerce product variations and can show a campaign thermometer.
 
 ---
 
 ## Overview
 
-The Donations module adds four public mechanisms:
+The Donations module adds these public pieces:
 
 1. **Checkout Widget** — Round-up and/or quick-pick/custom amounts before Place Order
 2. **`[pta-donate]`** — Standalone form; can also offer gift-product buttons (for example donate a membership)
-3. **`[WAG]`** — Suggested giving levels (mapped variations) plus optional thermometer
+3. **`[giving-levels]`** — Suggested giving levels (mapped variations) plus optional thermometer. The older name `[WAG]` still works.
 4. **`[Donation-progress]` / `[donations-list]`** — Standalone bar, or a public gift table with no names
 5. **`[class-competition]`** — Class race board scored from donation order lines
 6. **Tax receipt** — My Account download for orders that contain a configured donation product
 
-Purchases of mapped Donation Item products (including a Custom / typed amount on that parent product) count toward the WAG campaign even if the buyer never used `[WAG]`.
+Purchases of mapped Donation Item products (including a Custom / typed amount on that parent product) count toward the giving-levels campaign even if the buyer never used `[giving-levels]`.
 
 All checkout-fee donations are recorded in `azure_donation_records` and linked to campaigns and orders.
 
@@ -64,17 +64,19 @@ Campaign progress (raised amount vs goal) is tracked automatically and displayed
 
 Optional buttons on `[pta-donate]` that add a real WooCommerce product (for example Individual or Staff membership) and skip Product Fields. Site admin is emailed on every gift-product donation. Uncheck the setting to hide the buttons without deleting the list.
 
-### Donation Items (WAG)
+### Donation Items (giving levels)
 
-1. Enable **Show suggested giving levels via `[WAG]`**.
-2. Optionally enable **Display progress bar** (sits inside the same `[WAG]` block).
+1. Enable **Show suggested giving levels via `[giving-levels]`**.
+2. Optionally enable **Display progress bar** (sits inside the same `[giving-levels]` block).
 3. Choose the **Campaign** those purchases count toward.
 4. Set heading, section label, footer, background, and foreground colors.
-5. Map three rows: amount, display name, suffix, product, variation.
+5. Map three rows: amount, display name, suffix, product, variation. Rows left blank use the defaults: $500 Champion, $250 Supporter, $150 Friend, each per student.
 
-The first button renders filled; the others are outline. Turn Donation Items off to hide `[WAG]` without deleting mappings. Mapped product sales still increment the campaign.
+The first button renders filled; the others are outline. Turn Donation Items off to hide `[giving-levels]` without deleting mappings. Mapped product sales still increment the campaign.
 
-Use `[Donation-progress campaign="WAG"]` only if the thermometer must live on a different page.
+Use `[Donation-progress campaign="giving-levels"]` only if the thermometer must live on a different page.
+
+A product with the slug `giving-levels` or a SKU starting `GIVING-` gets the giving-level product page, including a typed amount on its Custom variation, even if it is not mapped above. The older `wag-donation` slug and `WAG-` SKU prefix are still recognised.
 
 ---
 
@@ -139,17 +141,17 @@ Place on any page to show a standalone donation form.
 
 > **Note:** Amount buttons use explicit colors so they display correctly on all themes, including those that override default button styles.
 
-### `[WAG]` / `[wag]`
+### `[giving-levels]`
 
-No attributes. Copy and colors come from the Donation Items settings above. Returns nothing when Donation Items is disabled.
+Also available as `[WAG]` / `[wag]`, so existing pages keep working. No attributes. Copy and colors come from the Donation Items settings above. Returns nothing when Donation Items is disabled.
 
 ### `[Donation-progress]` / `[donation-progress]`
 
 ```
-[Donation-progress campaign="WAG"]
+[Donation-progress campaign="giving-levels"]
 ```
 
-`campaign` defaults to `WAG` (the Donation Items campaign). You can also pass a numeric campaign ID or name.
+`campaign` defaults to `giving-levels` (the Donation Items campaign; `WAG` is the same thing). You can also pass a numeric campaign ID or name.
 
 ### `[donations-list]`
 
@@ -220,7 +222,15 @@ Orders that contain a product in the receipt categories (or a donation fee, when
 
 ```
 [class-competition]
-[class-competition id="12" enable_link="https://wilderptsa.net/giving/"]
+[class-competition id="12" enable_link="https://example.org/giving/"]
+```
+
+Each lane's runner is a coloured marker. To use your own artwork (for example the school mascot), return an image URL from the `pta_class_race_runner_url` filter. Images render at 104×54 and should be transparent PNGs facing right:
+
+```php
+add_filter('pta_class_race_runner_url', function ($url, $lane_index) {
+    return content_url('uploads/race/mascot-' . $lane_index . '.png');
+}, 10, 2);
 ```
 
 ## Related

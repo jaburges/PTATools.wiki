@@ -17,10 +17,27 @@ Pin-to-home-screen instructions for every phone visitor, and a list of notificat
 
 ## Enable the module
 
-1. **PTA Tools → Main Settings**, or **PTA Tools → Home Screen**
-2. Turn **Home Screen** on
+1. **PTA Tools → Dashboard**, and turn **Home Screen** on.
+2. Notifications are under **Communications → Notifications**. The popup setting is under **System → Mobile App**.
 
 **Show Pinning instructions** is on by default once the module is on. The popup is for every phone visitor. Closing it keeps it closed on that browser. It stays hidden when the site is already opened from the home-screen icon.
+
+### Home-screen icon
+
+The icon is served from `/apple-touch-icon.png`, `/pta-icon-192.png` and `/pta-icon-512.png`. It is chosen in this order:
+
+1. A file returned by the `pta_home_screen_icon_file` filter (receives the default path and the size: 180, 192 or 512).
+2. The WordPress **Site Icon** (Settings → General), if its file is on this server.
+3. A generic icon bundled with the plugin.
+
+```php
+add_filter('pta_home_screen_icon_file', function ($file, $size) {
+    $own = WP_CONTENT_DIR . '/branding/icon-' . $size . '.png';
+    return is_readable($own) ? $own : $file;
+}, 10, 2);
+```
+
+Phones cache the icon when the site is pinned, so people who pinned it earlier must remove and re-add it to see a change.
 
 ---
 
@@ -38,11 +55,11 @@ A phone that allowed notifications while signed out can receive an **everyone** 
 
 ## Sending
 
-**PTA Tools → Home Screen** lists notifications.
+**PTA Tools → Communications → Notifications** lists notifications.
 
 - **Save draft** keeps it off the schedule.
 - **Schedule** sends at the chosen time, on the next hourly site cron after that time.
 - **Send now** starts delivery from the admin page.
 - **Delete** removes the row.
 
-Grades and teachers come from **System → Classes**.
+Grades and teachers come from **System → Class Count**.

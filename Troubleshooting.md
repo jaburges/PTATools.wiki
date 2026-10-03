@@ -338,7 +338,7 @@ To test or re-configure initial settings:
 **Symptoms:** Calendar Sync tab shows a warning that auth is missing, or Sync Now is blocked.
 
 **Solutions:**
-1. Complete M365 + shared mailbox auth on **PTA Tools → Calendar → Config** (not the retired TEC integration UI).
+1. Complete M365 + shared mailbox auth on **PTA Tools → System → Config** (not the retired TEC integration UI).
 2. Current builds sync Outlook → **`pta_event`** only. The Events Calendar plugin is not required.
 3. If you still see TEC-named AJAX errors from very old docs/screenshots, upgrade past v3.97 — those `class-tec-*` handlers were removed.
 

@@ -184,7 +184,8 @@ Now that you have the basics working, explore more modules:
 | Back up to cloud | Backup |
 | Manage volunteer roles | PTA Roles |
 | Sell classes with events | Classes |
-| WAG / giving thermometer | Donations |
+| Giving levels / thermometer | Donations |
+| Sign-up forms / parent registration | Forms |
 | Paid member directory | Membership |
 | Header account menu / families | User Management |
 | Order CSV / product-ordered email | Selling Reports / Rules |

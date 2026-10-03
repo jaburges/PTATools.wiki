@@ -22,9 +22,9 @@ Complete reference for all shortcodes provided by PTA Tools (Microsoft WP).
 | `[pta-org-chart]` | PTA | Organization chart |
 | `[pta-open-positions]` | PTA | Open positions |
 | `[pta-department-vp]` | PTA | Department VP |
-
+| `[pta_form id="X"]` | Forms | A form built under Communications → Forms |
 | `[pta-donate]` | Donations | Standalone donation form |
-| `[WAG]` / `[wag]` | Donations | Suggested giving levels + optional thermometer |
+| `[giving-levels]` (also `[WAG]`) | Donations | Suggested giving levels + optional thermometer |
 | `[Donation-progress]` / `[donation-progress]` | Donations | Standalone campaign thermometer |
 | `[donations-list]` | Donations | Public gift table (no names or emails) |
 | `[class-competition]` | Donations | Class race scored from donation orders |
@@ -141,6 +141,7 @@ Displays an event list.
 | `show_times` | "true" | | Display times |
 | `show_location` | "true" | | Display locations |
 | `days_ahead` | 30 | | Days to look ahead |
+| `include_signups` | "false" | | Show volunteer spots filled next to each event (red none, amber some, green full) |
 
 ---
 
@@ -271,6 +272,28 @@ Displays a contact form. The recipient is bound into the form nonce so a visitor
 
 ---
 
+## Forms Module
+
+### pta_form
+
+Shows a form built under **Communications → Forms**. See [Forms](Forms-Module).
+
+```
+[pta_form id="3"]
+[pta_form slug="register-parent"]
+[pta_form id="3" theme="compact"]
+```
+
+| Attribute | Default | Description |
+|-----------|---------|-------------|
+| `id` | - | Form ID (use `id` or `slug`) |
+| `slug` | - | Form slug from the form's Settings tab |
+| `theme` | The form's theme | A form theme slug from Forms → Themes |
+
+Draft forms render only for editors. A closed form shows its closed message, or nothing. Old `[forminator_form id="…"]` shortcodes show the form whose *Replaces old form* matches that ID.
+
+---
+
 ## 👥 PTA Module
 
 ### pta-roles-directory
@@ -394,7 +417,7 @@ All shortcodes output with namespaced classes:
 
 ## Donations Module
 
-See [Donations](Donations-Module) for campaigns, checkout round-up, gift products, and WAG admin settings.
+See [Donations](Donations-Module) for campaigns, checkout round-up, gift products, and giving-level admin settings.
 
 ### `[pta-donate]`
 
@@ -415,26 +438,26 @@ Standalone donation form (quick amounts, optional custom, optional gift-product 
 
 Checkout round-up is configured under **Selling → Donations** and has no shortcode.
 
-### `[WAG]` / `[wag]`
+### `[giving-levels]`
 
-Suggested giving levels (usually three mapped WooCommerce variations) plus the campaign thermometer when **Display progress bar** is on. Hidden entirely when Donation Items is disabled. Copy, colors, and mappings come from admin — the shortcode has no attributes.
+Suggested giving levels (usually three mapped WooCommerce variations) plus the campaign thermometer when **Display progress bar** is on. Hidden entirely when Donation Items is disabled. Copy, colors, and mappings come from admin — the shortcode has no attributes. `[WAG]` and `[wag]` are older names for the same block.
 
 ```
-[WAG]
+[giving-levels]
 ```
 
 ### `[Donation-progress]` / `[donation-progress]`
 
-Standalone thermometer for a campaign. Use when the bar should live on a different page than `[WAG]`.
+Standalone thermometer for a campaign. Use when the bar should live on a different page than `[giving-levels]`.
 
 ```
-[Donation-progress campaign="WAG"]
+[Donation-progress campaign="giving-levels"]
 [donation-progress campaign="3"]
 ```
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `campaign` | `WAG` | Campaign name, or numeric ID. `WAG` follows the Donation Items campaign dropdown. |
+| `campaign` | `giving-levels` | Campaign name, or numeric ID. `giving-levels` (or the older `WAG`) follows the Donation Items campaign dropdown. |
 
 ### `[class-competition]`
 

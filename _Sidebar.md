@@ -18,6 +18,7 @@
 - [Upcoming Events](Upcoming-Events-Module)
 - [Email via Graph](Email-Module)
 - [Newsletter](Newsletter-Module)
+- [Forms](Forms-Module)
 - [PTA Roles](PTA-Roles-Module)
 - [Membership](Membership-Module)
 - [User Management](User-Management-Module)

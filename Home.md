@@ -19,15 +19,16 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 | Upcoming Events | Stable | `[up-next]`, `[nl-now-next]`, `[ptsa-meetings]` |
 | Email | Stable | Graph / ACS routing — **PTA Tools → Emails** (Logs / Sending / Settings) |
 | Newsletter | Stable | Editor, campaigns, `[pta_newsletter_signup]`, `[newsletter-archive]` |
-| PTA Roles | Stable | Org chart, O365 groups, Forminator |
-| Membership | Stable | Paid members this year, CSV, `[parent-directory]` |
+| Forms | Stable | `[pta_form]` builder, entries + CSV, email rules, Turnstile, parent self-registration (replaces Forminator) |
+| PTA Roles | Stable | Org chart, O365 groups |
+| Membership | Stable | Paid members this year, CSV, GiveBacks export, `[parent-directory]` |
 | User Management | Stable | Family hierarchy, role editor, header account menu |
 | Classes | Stable | WooCommerce class products → `pta_event` sessions |
 | Auction | Stable | Bidding, Buy It Now, winner checkout, `[auction-display]` |
 | Product Fields | Stable | Checkout fields + children profiles |
-| Donations | Stable | Round-up, campaigns, gift products, `[pta-donate]`, **WAG** thermometer |
+| Donations | Stable | Round-up, campaigns, gift products, `[pta-donate]`, `[giving-levels]` + thermometer, class race |
 | Selling Reports | Stable | Saved WooCommerce order report layouts + CSV |
-| Selling Rules | Stable | Product ordered → designed email |
+| Rules | Stable | Product ordered or form submitted → designed email (System → Rules) |
 | Volunteer Sign Up | Stable | Sheets linked to `pta_event`, including a recurring series per Outlook event |
 | **Event Tickets** | **WIP** | Seating / QR / Wallet / check-in code exists; not production-ready |
 | **OneDrive Media** | **Partial** | Implemented; sync/repair **not fully tested** end-to-end |
@@ -57,12 +58,13 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 - **[PTA Roles](PTA-Roles-Module)**
 - **[Membership](Membership-Module)**
 - **[User Management](User-Management-Module)**
-- **[Selling](Selling-Module)** — Auction, Classes, Fields, Donations, Reports, Rules
+- **[Forms](Forms-Module)** — form builder, entries, parent registration
+- **[Selling](Selling-Module)** — Auction, Classes, Fields, Donations, Reports
 - **[Classes (WooCommerce)](Classes-Module)**
 - **[Event Tickets](Event-Tickets-Module)** *(WIP)*
 - **[Auction](Auction-Module)**
 - **[Product Fields](Product-Fields-Module)**
-- **[Donations](Donations-Module)** — including WAG / Donation Items
+- **[Donations](Donations-Module)** — including giving levels (Donation Items)
 - **[Volunteer Sign Up](Volunteer-Signup-Module)**
 - **[Home Screen](Home-Screen-Module)** — pin instructions and phone notifications
 - **[OneDrive Media](OneDrive-Module)** *(not fully tested)*
@@ -94,7 +96,8 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 | **Event Tickets** | *(WIP)* Seating, QR, Apple Wallet, check-in |
 | **Auction** | Bidding, max bid, Buy It Now, winner checkout |
 | **Product Fields** | Custom checkout fields with children profiles |
-| **Donations / WAG** | Round-up, gift products, suggested giving levels, campaign thermometer |
+| **Donations** | Round-up, gift products, suggested giving levels, campaign thermometer |
+| **Forms** | Sign-up and information forms, entries, parent self-registration |
 | **Order reports & rules** | Saved CSVs; “product ordered → email staff” |
 | **Volunteer Sign Up** | Sign-up sheets linked to `pta_event`, with a list of reminders |
 | **Media Integration** | *(partial)* OneDrive/SharePoint media storage |

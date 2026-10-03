@@ -19,7 +19,7 @@ Automatically back up your WordPress site to Azure Blob Storage with scheduled b
 ## ⚙️ Configuration
 
 ### Location
-**PTA Tools → Backup**
+**PTA Tools → Backup → Scheduled Backup**
 
 ### Prerequisites
 
@@ -68,7 +68,7 @@ You need an **Azure Storage Account**:
 
 ### Manual Backup
 
-1. Go to **PTA Tools → Backup**
+1. Go to **PTA Tools → Backup → Scheduled Backup**
 2. Select backup types
 3. Click **Start Manual Backup**
 4. Watch the progress bar
@@ -97,7 +97,7 @@ The backup shows:
 
 ### Restore from Backup
 
-1. Go to **PTA Tools → Backup**
+1. Go to **PTA Tools → Backup → Scheduled Backup**
 2. Find the backup in **Recent Backup Jobs**
 3. Click **Restore**
 4. Confirm the restoration

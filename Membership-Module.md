@@ -13,9 +13,10 @@ Track paid PTA memberships for the school year and show a public parent director
 ## Admin screen
 
 1. Open **PTA Tools → Membership**.
-2. Review family vs individual counts for the current year. **Students** is the sum of class sizes from **System → Classes**.
+2. Review family vs individual counts for the current year. **Students** is the sum of class sizes from **System → Class Count**.
 3. Browse the member list.
 4. **Export CSV** when you need a spreadsheet for the board or state PTA.
+5. **GiveBacks Export** writes the GiveBacks import format: First Name, Last Name, Email, Phone Number, Member Type, School Year Ending. There is one row per member, so a Family membership also exports Parent 2. Family and Individual are *Parent/Guardian*, Staff is *Faculty/Staff*. Donated memberships and duplicates are left out. The last word of a name is the last name.
 
 Membership is driven by WooCommerce membership products / orders — it is not a second user database.
 

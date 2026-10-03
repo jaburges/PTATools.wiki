@@ -49,7 +49,7 @@ If you need ticketing in production today, plan on finishing QA for this module 
 
 ## Configuration (current UI)
 
-**Location:** PTA Tools → Event Tickets (and Tickets → Check-in)
+**Location:** PTA Tools → Scheduling & Events → Tickets (and Tickets → Check-in)
 
 1. Enable **Event Tickets** on the main dashboard (WIP — expect rough edges).
 2. Create a WooCommerce product; set type to **Event Ticket**.

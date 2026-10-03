@@ -111,7 +111,6 @@ Some modules require additional plugins:
 | Plugin | Required For |
 |--------|--------------|
 | [WooCommerce](https://woocommerce.com/) | Classes, Auction, Product Fields, Donations; Event Tickets (WIP) |
-| [Forminator](https://wpmudev.com/project/forminator/) | PTA Roles signup modal (optional) |
 
 **The Events Calendar is not required.** PTA Tools uses native `pta_event` posts. Sites leaving TEC should run the [TEC Migrator](TEC-Migrator).
 

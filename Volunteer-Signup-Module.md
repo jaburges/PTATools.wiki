@@ -32,7 +32,7 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 
 1. **PTA Tools → Main Settings**
 2. Under **Calendar**, enable **Volunteer Sign Up**
-3. Open **PTA Tools → Calendar → Volunteer Sign Up**
+3. Open **PTA Tools → Scheduling & Events → Volunteer Sign up**
 
 ---
 
@@ -55,8 +55,9 @@ A SignUpGenius-style volunteer coordination system. Create sign-up sheets for ev
 1. **Recurring Sign-Up Sheet**
 2. Pick any event in the Outlook series. The sheet is copied onto every matching date, including dates synced later.
 3. Each date keeps its own signups. Edit that date’s sheet to change one occurrence. Edit the template to change the series.
-4. On **Calendar → Volunteer**, a series is one collapsed row. Expand it to see each date. One-off sheets stay as their own rows.
-5. Trashing or cancelling the Outlook event removes that date’s sheet.
+4. On **Volunteer Sign up**, a series is one collapsed row. Edit and Delete on that row apply to every date (calendar events are never changed); expand it to change a single date. One-off sheets stay as their own rows.
+5. If the row warns that its Outlook series has no upcoming dates, or some dates have no sheet, use **Reconnect** to pick the right series. It shows how many sheets will be added, kept and deleted, and how many signups would be lost, before applying.
+6. Trashing or cancelling the Outlook event, or deleting the event in WordPress, removes that date’s sheet, roles and signups. Moved or renamed events keep their sheets.
 
 Azure AD users who can open PTA Tools can create, edit, and delete sheets. The Azure AD User role includes `manage_options`.
 

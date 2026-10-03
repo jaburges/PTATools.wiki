@@ -20,7 +20,7 @@ Synchronize Outlook calendars into PTA Tools’ native **`pta_event`** custom po
 
 ## Requirements
 
-- Calendar module auth on **PTA Tools → Calendar → Config** (M365 user + shared mailbox)
+- Calendar module auth on **PTA Tools → System → Config** (M365 user + shared mailbox)
 - Azure App Registration with `Calendars.Read` (add `Calendars.ReadWrite` only if you enable two-way flows later)
 - **No The Events Calendar plugin**
 
@@ -38,7 +38,7 @@ Related tabs:
 
 ### Authentication
 
-1. Open **Calendar → Config**
+1. Open **System → Config**
 2. Enter **Microsoft 365 email** and **Shared Mailbox email**
 3. Save, then **Authenticate Calendar** and grant permissions
 4. Return to **Calendar Sync** — the mapping UI unlocks when auth is present
@@ -60,7 +60,7 @@ Related tabs:
 | **Category** | Target `pta_event_category` term |
 | **Sync enabled** | Included in Sync Now / scheduled runs |
 
-### Global Sync Defaults (Config tab)
+### Global Sync Defaults (System → Config)
 
 | Setting | Description |
 |---------|-------------|
@@ -106,7 +106,7 @@ Each synced event becomes a `pta_event` post with TEC-compatible meta keys (kept
 
 | Symptom | Check |
 |---------|--------|
-| Sync Now disabled / warning banner | Authenticate on **Calendar → Config** |
+| Sync Now disabled / warning banner | Authenticate on **System → Config** |
 | No calendars listed | Shared mailbox permissions; re-auth; Graph `Calendars.Read` |
 | Events missing on homepage | Purge page cache; confirm `[up-next]` categories; see Upcoming Events docs |
 | Still seeing `tribe_events` in DB | Run [TEC Migrator](TEC-Migrator) dry-run, then commit |
