@@ -197,6 +197,7 @@ Compact this-week / next-week list for newsletter HTML (few events, optional lin
 | `exclude-calendars` | "" | Calendar display name, PTA category, or mapping id |
 | `limit` | 6 | Max events per week (1–8) |
 | `enable_links` | "false" | Link titles to the event |
+| `send-date` | "" | Show the weeks as of this date, e.g. `10/4/26` or `2026-10-04`. Use it so a Saturday test matches the Sunday send. Ignored once the real date reaches it, so it is safe to leave in. Also a **Send date** setting on the Now and Next block. |
 
 ### ptsa-meetings
 
