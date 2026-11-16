@@ -45,14 +45,11 @@ This guide covers detailed installation steps for Microsoft PTA plugin.
 ### Method 3: Git Clone (Development)
 
 ```bash
-# Navigate to plugins directory
-cd /path/to/wordpress/wp-content/plugins/
-
-# Clone the repository
+# Clone the repository anywhere outside WordPress
 git clone https://github.com/jaburges/PTATools.git
 
-# Set permissions (Linux/Mac)
-chmod -R 755 azure-plugin
+# Link the plugin folder into WordPress (the plugin lives in "Azure Plugin")
+ln -s "$PWD/PTATools/Azure Plugin" "/path/to/wordpress/wp-content/plugins/Azure Plugin"
 ```
 
 ---
