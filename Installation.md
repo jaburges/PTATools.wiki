@@ -49,7 +49,7 @@ This guide covers detailed installation steps for Microsoft PTA plugin.
 cd /path/to/wordpress/wp-content/plugins/
 
 # Clone the repository
-git clone https://github.com/jaburges/AzureSSO.git azure-plugin
+git clone https://github.com/jaburges/PTATools.git
 
 # Set permissions (Linux/Mac)
 chmod -R 755 azure-plugin

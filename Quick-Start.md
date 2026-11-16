@@ -218,7 +218,7 @@ Now that you have the basics working, explore more modules:
 ### Need More Help?
 - Check [Troubleshooting](Troubleshooting) for more solutions
 - Review the [Installation](Installation) guide for detailed steps
-- [Open an issue](https://github.com/jaburges/AzureSSO/issues) on GitHub
+- [Open an issue](https://github.com/jaburges/PTATools/issues) on GitHub
 
 ---
 
