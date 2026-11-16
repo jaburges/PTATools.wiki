@@ -75,12 +75,12 @@ If you're a nonprofit organization, Microsoft offers generous free programs:
 - Tax-exempt status required
 - Must be in a participating country
 
-### Azure for Nonprofits - $3,500/year
+### Azure for Nonprofits - FREE ($2,000/year in credits)
 
 **What You Get:**
-- $3,500 annual Azure credits
+- $2,000 of Azure credits every year, free to eligible nonprofits
 - Access to all Azure services
-- Supports backups, hosting, and more
+- Covers backups, hosting, and more
 
 **How to Apply:**
 1. Visit [Azure for Nonprofits](https://www.microsoft.com/en-us/nonprofits/azure)
