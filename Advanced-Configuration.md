@@ -307,6 +307,5 @@ This enables:
 
 - **[Troubleshooting](Troubleshooting)** - Common issues
 - **[Development](Development)** - Contributing code
-- **[Security](Security)** - Security best practices
 
 

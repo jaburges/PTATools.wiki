@@ -9,6 +9,11 @@
 - [Azure App Registration](Azure-App-Registration)
 - [Admin screens](Admin-Screens)
 
+## How-to guides
+- [Set up a ticketed show](Guide-Set-Up-A-Ticketed-Show)
+- [Check people in at the door](Guide-Check-In-At-The-Door)
+- [Connect an AI assistant](Guide-Connect-An-AI-Assistant)
+
 ## Modules
 - [SSO Authentication](SSO-Module)
 - [Backup to Azure](Backup-Module)
