@@ -9,8 +9,7 @@ This guide covers detailed installation steps for Microsoft PTA plugin.
 ### Method 1: WordPress Admin Upload (Recommended)
 
 1. **Download** the latest release:
-   - Go to [GitHub Releases](https://github.com/jaburges/AzureSSO/releases)
-   - Download the latest `azure-plugin-vX.X.zip` file
+   - Download **[pta-tools.zip](https://github.com/jaburges/PTATools/releases/latest/download/pta-tools.zip)** (always the newest version), or pick a version on [GitHub Releases](https://github.com/jaburges/PTATools/releases)
 
 2. **Upload** the plugin:
    - Log in to WordPress admin

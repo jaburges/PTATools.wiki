@@ -6,9 +6,9 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 
 **How to use the admin UI:** start at [Admin screens](Admin-Screens) — every PTA Tools menu item and tab, in order.
 
-## Module status (as of v3.147.107)
+## Module status (as of v3.147.214)
 
-Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburges/PTATools/releases/tag/v3.147.107) and [Changelog](Changelog).
+**Download the latest release: [pta-tools.zip](https://github.com/jaburges/PTATools/releases/latest/download/pta-tools.zip)** ([release notes](https://github.com/jaburges/PTATools/releases/latest)). Every change is in the [Changelog](Changelog).
 
 | Module | Status | Notes |
 |--------|--------|-------|
@@ -30,7 +30,8 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 | Selling Reports | Stable | Saved WooCommerce order report layouts + CSV |
 | Rules | Stable | Product ordered or form submitted → designed email (System → Rules) |
 | Volunteer Sign Up | Stable | Sheets linked to `pta_event`, including a recurring series per Outlook event |
-| **Event Tickets** | **WIP** | Seating / QR / Wallet / check-in code exists; not production-ready |
+| Event Tickets | Stable | Seating plans, seat holds, QR + Apple Wallet, door PINs, app scanner, seat Visualizer with right-click check-in and door sales |
+| AI Connectors | Stable | Staff connect Claude, ChatGPT, Copilot and other MCP assistants with their own permissions; role grid, audit log |
 | **OneDrive Media** | **Partial** | Implemented; sync/repair **not fully tested** end-to-end |
 | **TEC Migrator** | Tooling | One-shot ops script to leave The Events Calendar — see [TEC Migrator](TEC-Migrator) |
 
@@ -44,7 +45,7 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 - **[Installation](Installation)** — Detailed installation guide
 - **[Azure App Registration](Azure-App-Registration)** — Setting up your Azure app
 - **[Admin screens](Admin-Screens)** — Every PTA Tools menu and tab
-- **[Changelog](Changelog)** — Since v3.147.107 ([release v3.147.116](https://github.com/jaburges/PTATools/releases/tag/v3.147.116))
+- **[Changelog](Changelog)** — every release, newest first
 
 ### Module Guides
 - **[SSO Authentication](SSO-Module)**
@@ -61,7 +62,8 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 - **[Forms](Forms-Module)** — form builder, entries, parent registration
 - **[Selling](Selling-Module)** — Auction, Classes, Fields, Donations, Reports
 - **[Classes (WooCommerce)](Classes-Module)**
-- **[Event Tickets](Event-Tickets-Module)** *(WIP)*
+- **[Event Tickets](Event-Tickets-Module)** — seating, QR tickets, door check-in, Visualizer
+- **[AI Connectors](AI-Connectors-Module)** — connect AI assistants with each person's permissions
 - **[Auction](Auction-Module)**
 - **[Product Fields](Product-Fields-Module)**
 - **[Donations](Donations-Module)** — including giving levels (Donation Items)
@@ -93,7 +95,8 @@ Changelog since v3.147.103: [v3.147.107 release notes](https://github.com/jaburg
 | **Membership** | Paid member counts, CSV, parent directory |
 | **User Management** | Families, capability matrix, cached-safe header menu |
 | **Class Products** | Sell classes with automatic `pta_event` sessions |
-| **Event Tickets** | *(WIP)* Seating, QR, Apple Wallet, check-in |
+| **Event Tickets** | Seating, seat holds, QR, Apple Wallet, door check-in and Visualizer |
+| **AI Connectors** | Staff use Claude, ChatGPT or Copilot on the site with their own permissions |
 | **Auction** | Bidding, max bid, Buy It Now, winner checkout |
 | **Product Fields** | Custom checkout fields with children profiles |
 | **Donations** | Round-up, gift products, suggested giving levels, campaign thermometer |
@@ -137,7 +140,7 @@ Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ## Quick Links
 
-- **[Changelog (v3.147.107)](https://github.com/jaburges/PTATools/releases/tag/v3.147.107)** — changes since v3.147.103
+- **[Latest release](https://github.com/jaburges/PTATools/releases/latest)** — download `pta-tools.zip`; see the [Changelog](Changelog) for every change
 - **[GitHub Repository](https://github.com/jaburges/PTATools)** — WordPress plugin source and issues
 - **[Admin screens](Admin-Screens)** — how to use each PTA Tools page
 - **[Quick Start Guide](Quick-Start)**
@@ -147,7 +150,7 @@ Reset from **System → Logs → Danger Zone** if you need to re-run the wizard.
 
 ## Plugin Version
 
-**Current Version:** 3.147.103  
+**Current Version:** see the [latest release](https://github.com/jaburges/PTATools/releases/latest) (3.147.214 at the time of writing)  
 **Requires WordPress:** 5.0+  
 **Requires PHP:** 7.4+  
 **Requires WooCommerce:** Classes, Auction, Product Fields, Donations, Membership counts, Selling Reports/Rules (and Event Tickets when enabled)  

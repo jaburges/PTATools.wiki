@@ -24,12 +24,13 @@
 - [User Management](User-Management-Module)
 - [Selling](Selling-Module)
 - [Classes (WooCommerce)](Classes-Module)
-- [Event Tickets (WIP)](Event-Tickets-Module)
+- [Event Tickets](Event-Tickets-Module)
 - [Auction](Auction-Module)
 - [Product Fields](Product-Fields-Module)
 - [Donations](Donations-Module)
 - [Volunteer Sign Up](Volunteer-Signup-Module)
 - [Home Screen](Home-Screen-Module)
+- [AI Connectors](AI-Connectors-Module)
 - [OneDrive Media (partial)](OneDrive-Module)
 
 ## Reference
