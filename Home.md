@@ -6,6 +6,8 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 
 **How to use the admin UI:** start at [Admin screens](Admin-Screens) — every PTA Tools menu item and tab, in order.
 
+**Using an AI assistant?** [Connect your bot](Guide-Connect-An-AI-Assistant) · [Check permissions](AI-Connectors-Module) · [Browse all 70 MCP tools and arguments](MCP-Tool-Reference)
+
 ## Module status (as of v3.147.214)
 
 **Download the latest release: [pta-tools.zip](https://github.com/jaburges/PTATools/releases/latest/download/pta-tools.zip)** ([release notes](https://github.com/jaburges/PTATools/releases/latest)). Every change is in the [Changelog](Changelog).
@@ -74,6 +76,7 @@ The public GitHub repo is **the WordPress plugin only**. Plugin PHP tests stay i
 ### Advanced Topics
 - **[Advanced Configuration](Advanced-Configuration)**
 - **[Shortcode Reference](Shortcode-Reference)**
+- **[MCP tool reference](MCP-Tool-Reference)** — inputs, permissions, confirmation rules and client examples
 - **[Troubleshooting](Troubleshooting)**
 
 ### Development

@@ -40,6 +40,7 @@
 
 ## Reference
 - [Changelog](Changelog)
+- [MCP tool reference](MCP-Tool-Reference)
 - [Shortcode Reference](Shortcode-Reference)
 - [Advanced Configuration](Advanced-Configuration)
 - [Troubleshooting](Troubleshooting)

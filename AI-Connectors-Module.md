@@ -1,58 +1,60 @@
 # AI Connectors Module
 
-Lets PTA staff connect an AI assistant — Claude, ChatGPT, Gemini, Microsoft Copilot, Grok, or any MCP client — to the site. The assistant acts as that person, with exactly their WordPress permissions, and only sees the tools their roles allow. Off until an administrator switches it on.
+AI Connectors lets a staff member work on the site through an assistant with their own WordPress account. It is off by default. Use this page to decide who can connect and what they can do.
+
+[Connect an assistant](Guide-Connect-An-AI-Assistant) · [All 70 MCP tools and arguments](MCP-Tool-Reference)
 
 ---
 
 ## Switching it on
 
-**Location:** PTA Tools → System → AI Connectors
+**Administrator:** PTA Tools → Access & AI → AI Connectors. Older links or messages may call this **System → AI Connectors**.
 
-The tab is always there with an on/off switch. Once on, it shows everyone's connections (with Revoke), the **audit log**, registered apps, the tool list, assistant domains waiting for approval, and **Settings**.
+1. Switch on **AI Connectors** and the modules you want to use. Check **Tools** for the site's inventory. This screen lists definitions, not what an individual connection can use.
+2. In **Settings → Who can connect**, choose the minimum WordPress capability: `edit_posts` by default, `manage_woocommerce` or `manage_options`. Event Managers with `pta_manage_calendar_series` can also qualify without `edit_posts`. Eligibility is checked on each request.
+3. In **Settings → What each role can do**, save the groups each WordPress role needs. Optionally enable **Brand guide** and select a page so the assistant is instructed to consult it before writing site copy.
+4. Have each person connect from **Users → AI Connectors** or **Profile → AI Connectors**. Start read-only. Ask them to call `pta_whoami` and verify the site, account and available tools. Never share an administrator's connection.
 
-Each person connects their own assistant from **Users → AI Connectors**, which also has a **Download skill file** button (a SKILL.md with the server URL, how to connect each assistant, the rules and every tool).
-
----
-
-## Connecting
-
-- **Sign in with the site.** Give the assistant the server URL, `https://<your-site>/wp-json/pta-tools/v1/mcp`. It sends the person to the normal sign-in page (Microsoft sign-in included) and a consent screen listing what it will be able to do. Untick **Allow changes** for a read-only connection. Connections stay signed in for 30 days of use.
-- **Personal access tokens** for assistants that can't sign in that way: named, expiring within a year, optionally read-only, shown once and stored only as a hash.
-
-Staff means anyone who can edit posts (administrators, editors, Azure AD users, shop managers, finance). Parent, customer, alumni and school staff accounts cannot connect, and a connection stops working as soon as its owner no longer qualifies.
+**PTA Roles and departments are separate.** Assignments control tasks in wp-admin. They do not edit the connector grid or turn a department into a WordPress role. Hiding a menu link does not revoke a tool. At handover, check direct WordPress roles, capabilities and active connections as well as the person's PTA assignment.
 
 ---
 
 ## What each role can do
 
-**Settings → What each role can do** is a grid of tool groups against every staff role. Someone with several roles gets everything any of them allows; administrators always get everything; WordPress capabilities still apply on top.
+**A saved row replaces the defaults for that role.** Several WordPress roles combine their groups. Administrators receive all groups, including the reserved `admin` group. The connection scope, required capabilities, enabled modules and checks on the specific record still apply. A role with no groups can still use eligible ungrouped tools such as `pta_whoami`.
 
-| Role (default) | Gets |
-|---|---|
-| Azure AD User | Pages and posts (read, edit, publish and unpublish, create drafts) and read-only order reports |
-| Shop manager | Order reports (read and edit), products, store setup, orders, coupons |
-| Finance | The shop manager set plus Stripe (read only) |
-| Editor | Pages and posts, including the trash |
-| Author, Contributor | Pages and posts, without the trash |
+- **Azure AD User** (`azuread`): `content`, `content_create`, `media`, `reports`, `volunteer`. This includes saved report exports and sign-up counts, not volunteer contact details.
+- **Editor** (`editor`): `content`, `content_create`, `content_trash`, `media`, `volunteer`.
+- **Author** (`author`): `content`, `content_create`, `media`. **Contributor** (`contributor`): `content`, `content_create`. The grid does not grant publishing rights.
+- **Shop Manager** (`shop_manager`): `media`, `reports`, `reports_edit`, `products`, `catalog`, `orders`, `coupons`.
+- **Finance** (`finance`): the Shop Manager groups plus `stripe` (read-only).
+- **Communications** (`communications`, if present): `newsletter`.
+- **Other roles**, including Event Manager: no groups by default. Grant only those needed.
 
-### Tool groups
+### Common access requests
 
-- **Pages and posts:** list, read, create (always as a draft), update, publish or unpublish, trash (the assistant must confirm with you first; nothing is ever permanently deleted).
-- **Order reports:** list, read, create and update saved Selling → Reports layouts; export one as a one-time CSV link (expires after 15 minutes).
-- **Products:** list, read, create (draft), update prices, stock, tax, shipping, categories, images and type; attributes and variations.
-- **Store setup:** categories, store-wide attributes and their values, and Product Fields when that module is on.
-- **Orders and coupons:** list and read orders; list and create coupons.
-- **Stripe (finance and administrators):** balance, payouts with every charge, refund and fee matched to its order, fee summaries and disputes. There are no refund or payout tools.
-- **Calendar sync:** list events and run the Outlook sync (administrators).
-- **Brand guide:** when **Settings → Brand guide** points at a page, every assistant is told to read it before creating or updating content, through `pta_get_brand_guide`.
+- **Edit a newsletter:** Enable Newsletter and grant `newsletter` plus `pta_newsletter_edit`. Even reading a draft requires that capability. The plugin grants it once to `administrator` and `communications` when those roles exist. It does not recreate removed grants. A Communications department assignment or `pta_newsletter_draft` alone won't work. Image uploads also need `upload_files`. No tool can send or schedule mail, edit lists or inspect delivery queues.
+- **Coordinate volunteers:** `volunteer` gives sheets and fill counts. To see names in a sheet, also grant `volunteer_people` and `access_pta_tools`. Exports require the latter two. `volunteer_create` and `volunteer_edit` are independent and also require `access_pta_tools`. Unlinking and removing slots are restricted to `admin`.
+- **Plan a calendar series:** Under **PTA Tools → Settings → Calendar**, set up **Connection & defaults**, then **Sync & mappings**. Grant `calendar_series` for previews and `calendar_series_edit` for changes, including deletion. Both require `pta_manage_calendar_series` or `manage_options`. Enable **Allow MCP control** only on mappings the assistant may change. It starts off, even for administrators. The separate `calendar_sync` group needs `manage_options` and a write-enabled connection to run Outlook sync.
+- **Review sales:** `reports` includes CSV exports, even on a read-only connection. Give `reports_edit` only to report designers. Stripe tools require the configured WooCommerce Stripe gateway and `manage_pta_finance`; they cannot issue refunds or initiate payouts.
 
 ---
 
 ## Safeguards
 
-- Sign-in codes are only sent to approved assistant domains (Claude and ChatGPT to start with). A new assistant waits under **Apps** for an administrator to approve its domain with one click.
-- Every tool call is recorded in the **audit log** (kept 90 days by default), with secrets and long text left out.
-- Rate limits, token lifetimes and allowed browser origins are under Settings.
+- **Apps:** Check the assistant and redirect domain before approval. Default HTTPS domains are `claude.ai`, `claude.com`, `chatgpt.com`, `chat.openai.com` and their subdomains. Local desktop callbacks and personal tokens don't need a hosted domain approval. Registration alone grants no access. Browser origins are a separate setting.
+- **Connections:** Revoke a lost, shared or unused connection immediately. OAuth access tokens last one hour by default, with refresh for 30 days without use. The default maximum for a personal token is 365 days. Choose a shorter expiry when possible.
+- **Audit log:** Review the actor, tool, time and outcome. Arguments are summarized, not a recoverable copy of content. Default retention is 90 days. Read access can expose personal data. Keep exports, order details and volunteer contacts private.
+- **Limits:** The default is 60 requests per minute per connection. Newsletter, volunteer and series writes also have separate per-user limits, including calls in batches. Administrators can change limits and lifetimes in **Settings**.
+
+## Troubleshooting
+
+- **Missing tool:** Refresh `tools/list`. Compare `pta_whoami` with **Tools**, the saved role row, the required capabilities and module state. If reads work but edits are missing, check **Allow changes**. Reconnect if the scope needs changing.
+- **401:** Reconnect with the intended WordPress account or replace an expired or revoked token. A WordPress application password isn't an MCP bearer token.
+- **403:** Check HTTPS, the browser origin if present, role and capability checks, and the target calendar's `mcp_control` setting. If sign-in says “not approved yet,” review **Apps** and retry.
+- **405:** A browser address bar sends GET. Configure the client to use Streamable HTTP POST.
+- **409 or `confirm_required`:** Reread a stale draft or review the returned calendar impact with the user. Don't automatically retry a change with confirmation.
+- **429:** Wait a minute before retrying. For uncertain writes, read the saved state first. A tool error may appear in `result.isError` even when HTTP status is 200.
 
 ---
 
